@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- iPhone Safari 加入主畫面獨立 Web App 設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="秋秋照護" />
-  <title>秋秋的照護日記</title>
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>秋秋的日常照護與記帳本</title>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Sans TC & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  
+
   <script>
     tailwind.config = {
       theme: {
@@ -55,13 +58,19 @@
       color: #3D405B;
       -webkit-tap-highlight-color: transparent;
       padding-bottom: 96px;
-      touch-action: manipulation;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     .tap-btn {
       transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-      cursor: pointer;
-      user-select: none;
+      touch-action: manipulation;
     }
     .tap-btn:active {
       transform: scale(0.96);
@@ -93,20 +102,22 @@
 </head>
 <body class="font-sans antialiased selection:bg-terracotta/20">
 
-  <!-- 頂部固定標頭 (Header) -->
+  <!-- ========================================== -->
+  <!-- 頂部固定標頭 (Header)                      -->
+  <!-- ========================================== -->
   <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-[#EDE6DC] px-4 py-3">
-    <div class="max-w-xl mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <!-- 三花虎斑貓秋秋 SVG 頭像 -->
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- 三花虎斑秋秋 SVG 頭像 -->
         <div class="w-11 h-11 rounded-2xl bg-ambercat-light border-2 border-ambercat flex items-center justify-center shadow-sm shrink-0 relative overflow-hidden">
           <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M14 26L10 8L26 18Z" fill="#3D405B"/>
             <path d="M50 26L54 8L38 18Z" fill="#E07A5F"/>
             <ellipse cx="32" cy="36" rx="22" ry="19" fill="#FFFDF9"/>
+            <!-- 三花色塊與虎斑紋 -->
             <path d="M13 28C15 20 23 17 28 19C26 26 20 31 13 28Z" fill="#3D405B"/>
             <path d="M51 28C49 20 41 17 36 19C38 26 44 31 51 28Z" fill="#E07A5F"/>
-            <!-- 虎斑額紋 -->
-            <path d="M30 20V24M32 19V24M34 20V24" stroke="#6D7194" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M29 18L32 23L35 18" stroke="#6D7194" stroke-width="1.6" stroke-linecap="round"/>
             <circle cx="24" cy="35" r="2.6" fill="#3D405B"/>
             <circle cx="40" cy="35" r="2.6" fill="#3D405B"/>
             <circle cx="24.8" cy="34.2" r="0.8" fill="#FFFFFF"/>
@@ -117,23 +128,24 @@
             <ellipse cx="46" cy="40" rx="3" ry="1.8" fill="#F2CC8F" opacity="0.75"/>
           </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg font-bold tracking-tight text-charcoal">秋秋的照護日記</h1>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-terracotta-light text-terracotta border border-terracotta/20">三花虎斑</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-charcoal truncate">秋秋的照護日記</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-terracotta-light text-terracotta border border-terracotta/25 shrink-0">三花虎斑</span>
           </div>
-          <p class="text-xs text-charcoal-light mt-0.5 flex items-center gap-2">
-            <span id="headerDateText">載入中...</span>
+          <p class="text-xs text-charcoal-light mt-0.5 flex items-center gap-1.5 flex-wrap">
+            <span id="headerDateText">載入日期中...</span>
             <span>•</span>
-            <button type="button" onclick="openWeightModal()" class="inline-flex items-center gap-1 font-medium text-sage-dark hover:underline">
-              <span>體重: <strong id="headerWeightDisplay">--</strong> kg</span>
+            <button type="button" onclick="openWeightModal()" class="tap-btn inline-flex items-center gap-1 font-semibold text-sage-dark hover:underline">
+              <span>目前體重: <strong id="headerWeightDisplay">--</strong> kg</span>
               <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
             </button>
           </p>
         </div>
       </div>
 
-      <button type="button" onclick="openBackupModal()" class="tap-btn flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E6DFD5] text-xs font-semibold text-charcoal shadow-sm hover:bg-ambercat-light/50">
+      <!-- 匯出與備份按鈕 -->
+      <button type="button" onclick="openBackupModal()" class="tap-btn shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E6DFD5] text-xs font-bold text-charcoal shadow-sm hover:bg-ambercat-light/50">
         <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
         </svg>
@@ -143,83 +155,87 @@
   </header>
 
   <!-- 主內容容器 -->
-  <main class="max-w-xl mx-auto px-4 pt-4 space-y-5">
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
 
     <!-- 頂部全域驅蟲倒數提醒橫幅 -->
     <div id="globalDewormBanner" class="rounded-3xl p-4 shadow-sm border transition-all duration-300 bg-white border-[#EDE6DC]"></div>
 
     <!-- ========================================== -->
-    <!-- 分頁 1: 首頁總覽 (Dashboard)               -->
+    <!-- 分頁 1: 總覽 (Dashboard)                   -->
     <!-- ========================================== -->
-    <section id="tab-dashboard" class="tab-pane active space-y-5">
-      
-      <!-- 補登日期快速切換列 -->
+    <section id="tab-dashboard" class="tab-pane active space-y-4">
+
+      <!-- 補登前幾天紀錄：首頁日期切換列 -->
       <div class="bg-white rounded-3xl p-3.5 shadow-sm border border-[#EDE6DC] space-y-2.5">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-charcoal flex items-center gap-1.5">
-            <span>📅</span> 檢視 / 補登紀錄日期
+            <span>📆</span> 紀錄檢視與補登日期
           </span>
-          <span id="backfillModeBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-ambercat-light text-ambercat-dark border border-ambercat">
-            補登過去日期模式
-          </span>
+          <span id="dashboardModeBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sage-light text-sage-dark">今天即時模式</span>
         </div>
+
         <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" onclick="setDashboardDateOffset(0)" id="dashDateBtn0" class="tap-btn py-2 rounded-xl text-xs font-bold border transition bg-terracotta text-white border-terracotta">今天</button>
-          <button type="button" onclick="setDashboardDateOffset(-1)" id="dashDateBtn1" class="tap-btn py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">昨天</button>
-          <button type="button" onclick="setDashboardDateOffset(-2)" id="dashDateBtn2" class="tap-btn py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">前天</button>
-          <label class="tap-btn py-2 px-1 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9] flex items-center justify-center gap-1 cursor-pointer">
+          <button type="button" onclick="setDashboardOffset(0)" id="dash-day-0" class="tap-btn py-2 px-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta">今天</button>
+          <button type="button" onclick="setDashboardOffset(-1)" id="dash-day--1" class="tap-btn py-2 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">昨天</button>
+          <button type="button" onclick="setDashboardOffset(-2)" id="dash-day--2" class="tap-btn py-2 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">前天</button>
+          <label class="tap-btn relative py-2 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] flex items-center justify-center gap-1 cursor-pointer">
             <span>📅 選日期</span>
-            <input type="date" id="dashboardCustomDate" onchange="setDashboardCustomDate(this.value)" class="sr-only" />
+            <input type="date" id="dashboardDateInput" onchange="setDashboardCustomDate(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer" />
           </label>
         </div>
-        <div class="text-[11px] text-charcoal-light flex items-center justify-between pt-0.5">
-          <span>目前選定日期：<strong id="selectedDashDateLabel" class="text-charcoal">--</strong></span>
-          <button type="button" id="resetTodayBtn" onclick="setDashboardDateOffset(0)" class="hidden text-terracotta font-bold hover:underline">回到今天</button>
+
+        <!-- 補登模式醒目提示條 (切換到過去日期時顯示) -->
+        <div id="backfillNoticeBar" class="hidden rounded-2xl bg-ambercat-light border border-ambercat-dark/40 px-3 py-2 flex items-center justify-between gap-2">
+          <div class="text-xs font-bold text-charcoal">
+            ✍️ 補登模式：正在檢視與補記 <span id="backfillDateLabel" class="text-terracotta underline"></span>
+          </div>
+          <button type="button" onclick="setDashboardOffset(0)" class="tap-btn shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white text-charcoal border border-[#E5DEC9]">回今天</button>
         </div>
       </div>
 
       <!-- 選定日期快報統計卡片 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
         <div class="flex items-center justify-between mb-3">
-          <h2 id="dashStatsTitle" class="text-sm font-bold text-charcoal flex items-center gap-1.5">
+          <h2 class="text-sm font-bold text-charcoal flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-            秋秋今日快報
+            <span id="dashboardStatsTitle">秋秋今日快報</span>
           </h2>
           <span id="todayStatusBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-sage-light text-sage-dark font-medium">元氣滿滿</span>
         </div>
 
         <div class="grid grid-cols-4 gap-2 text-center">
-          <div onclick="switchTab('diet')" class="tap-btn bg-terracotta-light/70 rounded-2xl p-2.5 border border-terracotta/15">
+          <div onclick="switchTab('diet')" class="tap-btn cursor-pointer bg-terracotta-light/70 rounded-2xl p-2.5 border border-terracotta/15">
             <div class="text-lg">🥣</div>
             <div id="statTodayMeals" class="text-xl font-bold text-charcoal mt-0.5">0</div>
             <div class="text-[11px] text-charcoal-light font-medium">進食次數</div>
           </div>
-          <div onclick="switchTab('diet')" class="tap-btn bg-sky-50 rounded-2xl p-2.5 border border-sky-200/60">
+          <div onclick="switchTab('diet')" class="tap-btn cursor-pointer bg-sky-50 rounded-2xl p-2.5 border border-sky-200/70">
             <div class="text-lg">💧</div>
             <div id="statTodayWater" class="text-xl font-bold text-charcoal mt-0.5">0</div>
-            <div class="text-[11px] text-charcoal-light font-medium">喝水/湯</div>
+            <div id="statTodayWaterMl" class="text-[10px] text-sky-700 font-semibold mt-0.5">喝水 0ml</div>
           </div>
-          <div onclick="switchTab('toilet')" class="tap-btn bg-ambercat-light/80 rounded-2xl p-2.5 border border-ambercat/40">
+          <div onclick="switchTab('toilet')" class="tap-btn cursor-pointer bg-ambercat-light/80 rounded-2xl p-2.5 border border-ambercat/40">
             <div class="text-lg">💦</div>
             <div id="statTodayPee" class="text-xl font-bold text-charcoal mt-0.5">0</div>
             <div class="text-[11px] text-charcoal-light font-medium">尿尿次數</div>
           </div>
-          <div onclick="switchTab('toilet')" class="tap-btn bg-sage-light/80 rounded-2xl p-2.5 border border-sage/30">
+          <div onclick="switchTab('toilet')" class="tap-btn cursor-pointer bg-sage-light/80 rounded-2xl p-2.5 border border-sage/30">
             <div class="text-lg">💩</div>
             <div id="statTodayPoop" class="text-xl font-bold text-charcoal mt-0.5">0</div>
             <div class="text-[11px] text-charcoal-light font-medium">便便次數</div>
           </div>
         </div>
 
+        <!-- 本月花費 & 下次提醒橫幅 -->
         <div class="mt-3 pt-3 border-t border-[#F2ECE4] grid grid-cols-2 gap-2.5">
-          <div onclick="switchTab('expense')" class="tap-btn flex items-center justify-between bg-cream rounded-2xl px-3 py-2.5">
+          <div onclick="switchTab('expense')" class="tap-btn cursor-pointer flex items-center justify-between bg-cream rounded-2xl px-3 py-2.5">
             <div>
               <div class="text-[11px] text-charcoal-light">本月累計花費</div>
               <div id="statMonthExpense" class="text-sm font-bold text-terracotta mt-0.5">NT$ 0</div>
             </div>
             <span class="text-base">💰</span>
           </div>
-          <div onclick="switchTab('vet')" class="tap-btn flex items-center justify-between bg-cream rounded-2xl px-3 py-2.5">
+          <div onclick="switchTab('vet')" class="tap-btn cursor-pointer flex items-center justify-between bg-cream rounded-2xl px-3 py-2.5">
             <div class="overflow-hidden">
               <div class="text-[11px] text-charcoal-light">下次疫苗/回診</div>
               <div id="statNextReminder" class="text-xs font-bold text-charcoal truncate mt-0.5">尚無排程</div>
@@ -229,38 +245,38 @@
         </div>
       </div>
 
-      <!-- 一鍵快速記錄大按鈕 (支援寫入選定補登日期) -->
+      <!-- 一鍵快速記錄區 (寫入目前選定的日期) -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-sm font-bold text-charcoal flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-ambercat-dark"></span>
             一鍵快速記錄
           </h2>
-          <span id="quickLogTargetText" class="text-[11px] font-semibold text-terracotta">寫入：今天</span>
+          <span id="quickLogTargetLabel" class="text-[11px] font-semibold text-terracotta">寫入：今天</span>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="quickLog('diet', '乾飼料', '全吃完')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-terracotta-light/70 hover:bg-terracotta-light border border-terracotta/25 text-left">
+          <button type="button" onclick="quickLog('diet', '乾飼料', '全部吃光 😋', '')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-terracotta-light/60 hover:bg-terracotta-light border border-terracotta/20 text-left">
             <div class="text-2xl">🥣</div>
             <div>
               <div class="text-xs font-bold text-charcoal">吃飼料＋吃光</div>
               <div class="text-[10px] text-charcoal-light">快速登記一餐</div>
             </div>
           </button>
-          <button type="button" onclick="quickLog('diet', '喝水', '全吃完')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50 hover:bg-sky-100/70 border border-sky-200/80 text-left">
-            <div class="text-2xl">🚰</div>
-            <div>
-              <div class="text-xs font-bold text-charcoal">秋秋有喝水</div>
-              <div class="text-[10px] text-charcoal-light">記錄補水一次</div>
-            </div>
-          </button>
-          <button type="button" onclick="quickLog('toilet', '尿尿', '尿塊正常')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-ambercat-light/80 hover:bg-ambercat-light border border-ambercat/60 text-left">
+          <button type="button" onclick="quickLog('diet', '💧 喝水', '', '30')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50 hover:bg-sky-100/70 border border-sky-200/80 text-left">
             <div class="text-2xl">💧</div>
             <div>
-              <div class="text-xs font-bold text-charcoal">正常尿尿</div>
-              <div class="text-[10px] text-charcoal-light">尿塊大小正常</div>
+              <div class="text-xs font-bold text-charcoal">秋秋有喝水</div>
+              <div class="text-[10px] text-sky-700 font-medium">預設補水 30ml</div>
             </div>
           </button>
-          <button type="button" onclick="quickLog('toilet', '便便', '完美成型便')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-sage-light/80 hover:bg-sage-light border border-sage/40 text-left">
+          <button type="button" onclick="quickLog('toilet', '尿尿 💧', '正常尿塊', '')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-ambercat-light/70 hover:bg-ambercat-light border border-ambercat/50 text-left">
+            <div class="text-2xl">💦</div>
+            <div>
+              <div class="text-xs font-bold text-charcoal">正常尿尿</div>
+              <div class="text-[10px] text-charcoal-light">正常大小尿塊</div>
+            </div>
+          </button>
+          <button type="button" onclick="quickLog('toilet', '便便 💩', '完美成型便', '')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-sage-light/70 hover:bg-sage-light border border-sage/30 text-left">
             <div class="text-2xl">💩</div>
             <div>
               <div class="text-xs font-bold text-charcoal">健康便便</div>
@@ -270,12 +286,12 @@
         </div>
       </div>
 
-      <!-- 最近動態時間軸 (依實際發生時間排序，附編輯與刪除) -->
+      <!-- 最近動態時間軸 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-sm font-bold text-charcoal flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-sage"></span>
-            秋秋動態時間軸
+            <span id="timelineSectionTitle">秋秋最近動態時間軸</span>
           </h2>
           <span id="timelineCountText" class="text-xs text-charcoal-light">共 0 筆</span>
         </div>
@@ -286,75 +302,70 @@
     <!-- ========================================== -->
     <!-- 分頁 2: 飲食紀錄 (Diet)                    -->
     <!-- ========================================== -->
-    <section id="tab-diet" class="tab-pane space-y-5">
+    <section id="tab-diet" class="tab-pane space-y-4">
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
-        <div class="flex items-center justify-between mb-3">
-          <h2 id="dietFormTitle" class="text-base font-bold text-charcoal flex items-center gap-2">
-            <span>🥣</span> 新增飲食 / 喝水紀錄
-          </h2>
-          <button type="button" id="dietCancelEditBtn" onclick="resetDietForm()" class="hidden text-xs font-bold text-rose-500 hover:underline">取消編輯</button>
-        </div>
+        <h2 class="text-base font-bold text-charcoal mb-3 flex items-center gap-2">
+          <span>🥣</span> 新增飲食 / 喝水紀錄
+        </h2>
 
         <form id="dietForm" onsubmit="handleDietSubmit(event)" class="space-y-4">
-          <input type="hidden" id="dietEditId" value="" />
-
-          <!-- 日期時間與快捷按鈕 -->
+          <!-- 日期時間與快捷日期鈕 -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-semibold text-charcoal-light">日期與時間</label>
+              <label class="text-xs font-semibold text-charcoal-light">發生日期與時間</label>
               <div class="flex gap-1">
-                <button type="button" onclick="applyDateShortcut('dietDateTime', 0, true)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">今天</button>
-                <button type="button" onclick="applyDateShortcut('dietDateTime', -1, true)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">昨天</button>
-                <button type="button" onclick="applyDateShortcut('dietDateTime', -2, true)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">前天</button>
-                <button type="button" onclick="applyDateShortcut('dietDateTime', -3, true)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">3天前</button>
+                <button type="button" onclick="setDateTimeShortcut('dietDateTime', 0)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">今天</button>
+                <button type="button" onclick="setDateTimeShortcut('dietDateTime', -1)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">昨天</button>
+                <button type="button" onclick="setDateTimeShortcut('dietDateTime', -2)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">前天</button>
+                <button type="button" onclick="setDateTimeShortcut('dietDateTime', -3)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">3天前</button>
               </div>
             </div>
             <input type="datetime-local" id="dietDateTime" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
           </div>
 
-          <!-- 食物類型快選 -->
+          <!-- 食物 / 飲水類型快選 -->
           <div>
-            <label class="block text-xs font-semibold text-charcoal-light mb-2">食物類型</label>
-            <div id="dietTypeGroup" class="flex flex-wrap gap-2">
-              <button type="button" onclick="selectOption('dietType', '乾飼料')" data-val="乾飼料" class="tap-btn opt-dietType px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-terracotta text-white border-terracotta">🥣 乾飼料</button>
-              <button type="button" onclick="selectOption('dietType', '主食罐')" data-val="主食罐" class="tap-btn opt-dietType px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🥫 主食罐</button>
-              <button type="button" onclick="selectOption('dietType', '副食罐')" data-val="副食罐" class="tap-btn opt-dietType px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🐟 副食罐</button>
-              <button type="button" onclick="selectOption('dietType', '凍乾')" data-val="凍乾" class="tap-btn opt-dietType px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🧊 凍乾</button>
-              <button type="button" onclick="selectOption('dietType', '零食')" data-val="零食" class="tap-btn opt-dietType px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🍤 零食</button>
-              <button type="button" onclick="selectOption('dietType', '喝水')" data-val="喝水" class="tap-btn opt-dietType px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">💧 喝水</button>
+            <label class="block text-xs font-semibold text-charcoal-light mb-2">食物 / 飲水類型</label>
+            <div id="dietTypeChips" class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectDietType('乾飼料')" data-val="乾飼料" class="diet-type-btn tap-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta">🥣 乾飼料</button>
+              <button type="button" onclick="selectDietType('主食罐')" data-val="主食罐" class="diet-type-btn tap-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">🥫 主食罐</button>
+              <button type="button" onclick="selectDietType('副食罐')" data-val="副食罐" class="diet-type-btn tap-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">🐟 副食罐</button>
+              <button type="button" onclick="selectDietType('凍乾')" data-val="凍乾" class="diet-type-btn tap-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">🧊 凍乾</button>
+              <button type="button" onclick="selectDietType('零食')" data-val="零食" class="diet-type-btn tap-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">🍤 零食</button>
+              <button type="button" onclick="selectDietType('💧 喝水')" data-val="💧 喝水" class="diet-type-btn tap-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">💧 喝水</button>
             </div>
             <input type="hidden" id="dietType" value="乾飼料" />
           </div>
 
-          <!-- 品牌口味 & 克數 -->
+          <!-- 品牌口味 & 份量 -->
           <div class="grid grid-cols-3 gap-2.5">
-            <div class="col-span-2">
-              <label class="block text-xs font-semibold text-charcoal-light mb-1">品牌口味</label>
-              <input type="text" id="dietBrand" placeholder="例：法米納雞肉 / 汪喵主食罐" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            <div class="col-span-2" id="dietBrandWrap">
+              <label id="dietBrandLabel" class="block text-xs font-semibold text-charcoal-light mb-1">品牌 / 口味名稱</label>
+              <input type="text" id="dietBrand" placeholder="例：法米納雞肉石榴 / 汪喵主食罐" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-charcoal-light mb-1">克數 (g/ml)</label>
-              <input type="number" id="dietAmount" step="any" placeholder="40" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+              <label id="dietAmountLabel" class="block text-xs font-semibold text-charcoal-light mb-1">份量 (g)</label>
+              <input type="number" id="dietAmount" step="any" placeholder="例：40" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
             </div>
           </div>
 
-          <!-- 進食狀況快選 -->
-          <div>
-            <label class="block text-xs font-semibold text-charcoal-light mb-2">進食狀況</label>
-            <div id="dietStatusGroup" class="flex flex-wrap gap-2">
-              <button type="button" onclick="selectOption('dietStatus', '全吃完')" data-val="全吃完" class="tap-btn opt-dietStatus px-3 py-2 rounded-xl text-xs font-semibold border transition bg-terracotta text-white border-terracotta">😋 全吃完</button>
-              <button type="button" onclick="selectOption('dietStatus', '吃一半')" data-val="吃一半" class="tap-btn opt-dietStatus px-3 py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">😐 吃一半</button>
-              <button type="button" onclick="selectOption('dietStatus', '剩很多')" data-val="剩很多" class="tap-btn opt-dietStatus px-3 py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🤏 剩很多</button>
-              <button type="button" onclick="selectOption('dietStatus', '沒吃')" data-val="沒吃" class="tap-btn opt-dietStatus px-3 py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">😟 沒吃</button>
-              <button type="button" onclick="selectOption('dietStatus', '嘔吐')" data-val="嘔吐" class="tap-btn opt-dietStatus px-3 py-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🤮 嘔吐</button>
+          <!-- 進食狀況快選 (選擇「💧 喝水」時自動隱藏) -->
+          <div id="dietStatusSection">
+            <label class="block text-xs font-semibold text-charcoal-light mb-2">秋秋進食狀況</label>
+            <div id="dietStatusChips" class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectDietStatus('全部吃光 😋')" data-val="全部吃光 😋" class="diet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta">吃光 😋</button>
+              <button type="button" onclick="selectDietStatus('剩一半 😐')" data-val="剩一半 😐" class="diet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">剩一半 😐</button>
+              <button type="button" onclick="selectDietStatus('吃一點 🤏')" data-val="吃一點 🤏" class="diet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">吃一點 🤏</button>
+              <button type="button" onclick="selectDietStatus('沒吃 😟')" data-val="沒吃 😟" class="diet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">沒吃 😟</button>
+              <button type="button" onclick="selectDietStatus('嘔吐 🤮')" data-val="嘔吐 🤮" class="diet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]">嘔吐 🤮</button>
             </div>
-            <input type="hidden" id="dietStatus" value="全吃完" />
+            <input type="hidden" id="dietStatus" value="全部吃光 😋" />
           </div>
 
           <!-- 備註 -->
           <div>
             <label class="block text-xs font-semibold text-charcoal-light mb-1">備註 (選填)</label>
-            <input type="text" id="dietNotes" placeholder="例：有加益生菌、溫水騙水 30ml" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            <input type="text" id="dietNotes" placeholder="例：有加益生菌、流動飲水機喝水" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
           </div>
 
           <button type="submit" id="dietSubmitBtn" class="tap-btn w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm shadow-sm">
@@ -365,17 +376,20 @@
 
       <!-- 飲食歷史紀錄列表 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-bold text-charcoal">飲食歷史紀錄</h3>
-          <select id="dietFilterType" onchange="renderDietList()" class="text-xs px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-charcoal font-medium">
-            <option value="ALL">全部類型</option>
-            <option value="乾飼料">乾飼料</option>
-            <option value="主食罐">主食罐</option>
-            <option value="副食罐">副食罐</option>
-            <option value="凍乾">凍乾</option>
-            <option value="零食">零食</option>
-            <option value="喝水">喝水</option>
-          </select>
+        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+          <h3 class="text-sm font-bold text-charcoal">飲食與喝水明細</h3>
+          <div class="flex items-center gap-1.5">
+            <input type="date" id="dietFilterDate" onchange="renderDietList()" class="text-xs px-2 py-1 rounded-xl bg-cream border border-[#E5DEC9] text-charcoal" />
+            <select id="dietFilterType" onchange="renderDietList()" class="text-xs px-2 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-charcoal font-medium">
+              <option value="ALL">全部類型</option>
+              <option value="乾飼料">乾飼料</option>
+              <option value="主食罐">主食罐</option>
+              <option value="副食罐">副食罐</option>
+              <option value="凍乾">凍乾</option>
+              <option value="零食">零食</option>
+              <option value="💧 喝水">💧 喝水</option>
+            </select>
+          </div>
         </div>
         <div id="dietHistoryList" class="space-y-2.5"></div>
       </div>
@@ -384,27 +398,22 @@
     <!-- ========================================== -->
     <!-- 分頁 3: 廁所紀錄 (Toilet)                  -->
     <!-- ========================================== -->
-    <section id="tab-toilet" class="tab-pane space-y-5">
+    <section id="tab-toilet" class="tab-pane space-y-4">
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
-        <div class="flex items-center justify-between mb-3">
-          <h2 id="toiletFormTitle" class="text-base font-bold text-charcoal flex items-center gap-2">
-            <span>🚽</span> 新增上廁所紀錄
-          </h2>
-          <button type="button" id="toiletCancelEditBtn" onclick="resetToiletForm()" class="hidden text-xs font-bold text-rose-500 hover:underline">取消編輯</button>
-        </div>
+        <h2 class="text-base font-bold text-charcoal mb-3 flex items-center gap-2">
+          <span>🚽</span> 新增上廁所紀錄
+        </h2>
 
         <form id="toiletForm" onsubmit="handleToiletSubmit(event)" class="space-y-4">
-          <input type="hidden" id="toiletEditId" value="" />
-
-          <!-- 日期時間與快捷按鈕 -->
+          <!-- 日期時間與日期快捷按鈕 -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-semibold text-charcoal-light">日期與時間</label>
+              <label class="text-xs font-semibold text-charcoal-light">如廁日期與時間</label>
               <div class="flex gap-1">
-                <button type="button" onclick="applyDateShortcut('toiletDateTime', 0, true)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">今天</button>
-                <button type="button" onclick="applyDateShortcut('toiletDateTime', -1, true)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">昨天</button>
-                <button type="button" onclick="applyDateShortcut('toiletDateTime', -2, true)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">前天</button>
-                <button type="button" onclick="applyDateShortcut('toiletDateTime', -3, true)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">3天前</button>
+                <button type="button" onclick="setDateTimeShortcut('toiletDateTime', 0)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">今天</button>
+                <button type="button" onclick="setDateTimeShortcut('toiletDateTime', -1)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">昨天</button>
+                <button type="button" onclick="setDateTimeShortcut('toiletDateTime', -2)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">前天</button>
+                <button type="button" onclick="setDateTimeShortcut('toiletDateTime', -3)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">3天前</button>
               </div>
             </div>
             <input type="datetime-local" id="toiletDateTime" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
@@ -412,28 +421,29 @@
 
           <!-- 排泄類型 -->
           <div>
-            <label class="block text-xs font-semibold text-charcoal-light mb-2">如廁類型</label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" onclick="selectToiletType('尿尿')" data-val="尿尿" class="tap-btn opt-toiletType py-3 rounded-2xl text-xs font-bold border transition text-center bg-terracotta text-white border-terracotta">💧 尿尿</button>
-              <button type="button" onclick="selectToiletType('便便')" data-val="便便" class="tap-btn opt-toiletType py-3 rounded-2xl text-xs font-bold border transition text-center bg-cream text-charcoal border-[#E5DEC9]">💩 便便</button>
+            <label class="block text-xs font-semibold text-charcoal-light mb-2">如廁項目</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectToiletType('尿尿 💧')" data-val="尿尿 💧" class="toilet-type-btn tap-btn py-3 rounded-2xl text-xs font-bold border bg-terracotta text-white border-terracotta text-center">💧 尿尿</button>
+              <button type="button" onclick="selectToiletType('便便 💩')" data-val="便便 💩" class="toilet-type-btn tap-btn py-3 rounded-2xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] text-center">💩 便便</button>
+              <button type="button" onclick="selectToiletType('尿尿+便便 💧💩')" data-val="尿尿+便便 💧💩" class="toilet-type-btn tap-btn py-3 rounded-2xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] text-center">💧💩 一起</button>
             </div>
-            <input type="hidden" id="toiletType" value="尿尿" />
+            <input type="hidden" id="toiletType" value="尿尿 💧" />
           </div>
 
-          <!-- 狀態分級 -->
+          <!-- 狀態分級快選 -->
           <div>
-            <label class="block text-xs font-semibold text-charcoal-light mb-2">狀態分級觀察</label>
-            <div id="toiletStatusGroup" class="flex flex-wrap gap-2"></div>
-            <input type="hidden" id="toiletStatus" value="尿塊正常" />
+            <label class="block text-xs font-semibold text-charcoal-light mb-2">狀態與形狀分級</label>
+            <div id="toiletStatusChips" class="flex flex-wrap gap-2"></div>
+            <input type="hidden" id="toiletStatus" value="正常尿塊" />
           </div>
 
           <!-- 備註 -->
           <div>
             <label class="block text-xs font-semibold text-charcoal-light mb-1">備註 (選填)</label>
-            <input type="text" id="toiletNotes" placeholder="例：顏色正常、排便順暢" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            <input type="text" id="toiletNotes" placeholder="例：顏色正常、有認真埋砂" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
           </div>
 
-          <button type="submit" id="toiletSubmitBtn" class="tap-btn w-full py-3.5 rounded-2xl bg-sage hover:bg-sage-dark text-white font-bold text-sm shadow-sm">
+          <button type="submit" class="tap-btn w-full py-3.5 rounded-2xl bg-sage hover:bg-sage-dark text-white font-bold text-sm shadow-sm">
             儲存秋秋的如廁紀錄
           </button>
         </form>
@@ -441,28 +451,31 @@
 
       <!-- 廁所歷史紀錄列表 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-bold text-charcoal">如廁歷史紀錄</h3>
-          <select id="toiletFilterType" onchange="renderToiletList()" class="text-xs px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-charcoal font-medium">
-            <option value="ALL">全部紀錄</option>
-            <option value="尿尿">只看尿尿</option>
-            <option value="便便">只看便便</option>
-          </select>
+        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+          <h3 class="text-sm font-bold text-charcoal">如廁歷史明細</h3>
+          <div class="flex items-center gap-1.5">
+            <input type="date" id="toiletFilterDate" onchange="renderToiletList()" class="text-xs px-2 py-1 rounded-xl bg-cream border border-[#E5DEC9] text-charcoal" />
+            <select id="toiletFilterType" onchange="renderToiletList()" class="text-xs px-2 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-charcoal font-medium">
+              <option value="ALL">全部紀錄</option>
+              <option value="尿尿">只看尿尿</option>
+              <option value="便便">只看便便</option>
+            </select>
+          </div>
         </div>
         <div id="toiletHistoryList" class="space-y-2.5"></div>
       </div>
     </section>
 
     <!-- ========================================== -->
-    <!-- 分頁 4: 就醫與驅蟲 (Vet & Deworming)       -->
+    <!-- 分頁 4: 就醫與驅蟲提醒 (Vet & Deworming)   -->
     <!-- ========================================== -->
-    <section id="tab-vet" class="tab-pane space-y-5">
-      
+    <section id="tab-vet" class="tab-pane space-y-4">
+
       <!-- 驅蟲排程管理區 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC] space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-bold text-charcoal flex items-center gap-2">
-            <span>🛡️</span> 秋秋驅蟲排程管理
+            <span>🛡️</span> 驅蟲排程管理
           </h2>
           <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ambercat-light text-ambercat-dark">定期防護</span>
         </div>
@@ -470,10 +483,11 @@
         <div id="dewormActiveList" class="space-y-2.5"></div>
 
         <form id="dewormForm" onsubmit="handleDewormSubmit(event)" class="pt-3 border-t border-[#F2ECE4] space-y-3.5">
-          <div class="text-xs font-bold text-charcoal">＋ 新增 / 設定驅蟲提醒</div>
-          
+          <div class="text-xs font-bold text-charcoal">＋ 新增定期驅蟲排程</div>
+
+          <!-- 常見驅蟲藥快選 -->
           <div>
-            <label class="block text-xs font-semibold text-charcoal-light mb-1.5">常見驅蟲藥快選</label>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1.5">驅蟲藥品牌快選</label>
             <div class="flex flex-wrap gap-1.5 mb-2">
               <button type="button" onclick="selectDewormBrand('全能貓 S')" class="tap-btn px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-xs font-medium text-charcoal hover:border-terracotta">全能貓 S</button>
               <button type="button" onclick="selectDewormBrand('寵愛 Plus')" class="tap-btn px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-xs font-medium text-charcoal hover:border-terracotta">寵愛 Plus</button>
@@ -481,19 +495,19 @@
               <button type="button" onclick="selectDewormBrand('一錠除')" class="tap-btn px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-xs font-medium text-charcoal hover:border-terracotta">一錠除 (90天)</button>
               <button type="button" onclick="selectDewormBrand('拜耳體內驅蟲')" class="tap-btn px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-xs font-medium text-charcoal hover:border-terracotta">拜耳體內驅蟲</button>
             </div>
-            <input type="text" id="dewormBrand" required placeholder="請輸入或點選驅蟲藥品牌" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            <input type="text" id="dewormBrand" required placeholder="請輸入或點選驅蟲藥名稱" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-semibold text-charcoal-light mb-1">本次點藥/投藥日</label>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">本次點藥/投藥日期</label>
               <input type="date" id="dewormLastDate" required onchange="previewNextDewormDate()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-charcoal-light mb-1">提醒間隔</label>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">提醒週期</label>
               <select id="dewormCycle" onchange="handleDewormCycleChange()" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm font-medium text-charcoal">
                 <option value="30">每 30 天</option>
-                <option value="monthly">每月固定日</option>
+                <option value="monthly">每月固定同一日</option>
                 <option value="90">每 90 天</option>
                 <option value="custom">自訂天數...</option>
               </select>
@@ -506,36 +520,31 @@
           </div>
 
           <div class="bg-sage-light/70 border border-sage/30 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
-            <span class="text-xs font-medium text-sage-dark">自動推算下次驅蟲日期：</span>
+            <span class="text-xs font-medium text-sage-dark">自動推算下次驅蟲日：</span>
             <span id="dewormNextPreview" class="text-sm font-bold text-charcoal">--</span>
           </div>
 
           <button type="submit" class="tap-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm shadow-sm">
-            儲存驅蟲排程
+            儲存驅蟲提醒排程
           </button>
         </form>
       </div>
 
       <!-- 就醫與體重紀錄表單 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
-        <div class="flex items-center justify-between mb-3">
-          <h2 id="vetFormTitle" class="text-base font-bold text-charcoal flex items-center gap-2">
-            <span>🩺</span> 新增就醫 / 體重紀錄
-          </h2>
-          <button type="button" id="vetCancelEditBtn" onclick="resetVetForm()" class="hidden text-xs font-bold text-rose-500 hover:underline">取消編輯</button>
-        </div>
+        <h2 class="text-base font-bold text-charcoal mb-3 flex items-center gap-2">
+          <span>🩺</span> 新增就醫 / 體重紀錄
+        </h2>
 
         <form id="vetForm" onsubmit="handleVetSubmit(event)" class="space-y-4">
-          <input type="hidden" id="vetEditId" value="" />
-
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="text-xs font-semibold text-charcoal-light">看診日期</label>
               <div class="flex gap-1">
-                <button type="button" onclick="applyDateShortcut('vetDate', 0, false)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">今天</button>
-                <button type="button" onclick="applyDateShortcut('vetDate', -1, false)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">昨天</button>
-                <button type="button" onclick="applyDateShortcut('vetDate', -2, false)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">前天</button>
-                <button type="button" onclick="applyDateShortcut('vetDate', -3, false)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">3天前</button>
+                <button type="button" onclick="setDateShortcut('vetDate', 0)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">今天</button>
+                <button type="button" onclick="setDateShortcut('vetDate', -1)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">昨天</button>
+                <button type="button" onclick="setDateShortcut('vetDate', -2)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">前天</button>
+                <button type="button" onclick="setDateShortcut('vetDate', -3)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">3天前</button>
               </div>
             </div>
             <input type="date" id="vetDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
@@ -543,43 +552,43 @@
 
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-semibold text-charcoal-light mb-1">醫院名稱</label>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">動物醫院名稱</label>
               <input type="text" id="vetClinic" placeholder="例：暖心動物醫院" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-charcoal-light mb-1">體重 (kg)</label>
-              <input type="number" id="vetWeight" step="0.01" placeholder="例：3.75" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">秋秋體重 (kg)</label>
+              <input type="number" id="vetWeight" step="0.01" placeholder="例：3.65" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
             </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-charcoal-light mb-1">症狀 / 醫囑與用藥</label>
-            <textarea id="vetAdvice" rows="2" required placeholder="例：三合一疫苗、健檢血檢正常，開腸胃益生菌" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm"></textarea>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-semibold text-charcoal-light mb-1">看診花費 (NT$ 選填)</label>
-              <input type="number" id="vetCost" min="0" step="1" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">就醫原因 / 症狀</label>
+              <input type="text" id="vetReason" required placeholder="例：三合一疫苗、健檢" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-charcoal-light mb-1">下次預計回診日 (選填)</label>
-              <input type="date" id="vetNextDate" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">本次醫療花費 (選填)</label>
+              <input type="number" id="vetFee" min="0" step="1" placeholder="自動同步至花費帳本" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
             </div>
           </div>
 
-          <label class="flex items-center gap-2 text-xs text-charcoal font-medium cursor-pointer">
-            <input type="checkbox" id="vetSyncExpense" checked class="w-4 h-4 accent-[#E07A5F] rounded" />
-            <span>若有填寫看診花費，自動同步寫入「花費帳本（醫療健檢）」</span>
-          </label>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">醫囑與用藥紀錄</label>
+            <textarea id="vetAdvice" rows="2" placeholder="例：醫生說牙齦健康，開了三天腸胃益生菌" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm"></textarea>
+          </div>
 
-          <button type="submit" id="vetSubmitBtn" class="tap-btn w-full py-3.5 rounded-2xl bg-charcoal hover:bg-charcoal/90 text-white font-bold text-sm shadow-sm">
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">下次預計回診 / 疫苗日期 (選填)</label>
+            <input type="date" id="vetNextDate" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+
+          <button type="submit" class="tap-btn w-full py-3.5 rounded-2xl bg-charcoal hover:bg-charcoal/90 text-white font-bold text-sm shadow-sm">
             儲存秋秋的就醫紀錄
           </button>
         </form>
       </div>
 
-      <!-- 就醫歷史列表 -->
+      <!-- 就醫歷史卡片列表 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
         <h3 class="text-sm font-bold text-charcoal mb-3">就醫與體重成長紀錄</h3>
         <div id="vetHistoryList" class="space-y-3"></div>
@@ -589,9 +598,9 @@
     <!-- ========================================== -->
     <!-- 分頁 5: 花費記帳 (Expenses)                -->
     <!-- ========================================== -->
-    <section id="tab-expense" class="tab-pane space-y-5">
-      
-      <!-- 本月花費統計圖表 -->
+    <section id="tab-expense" class="tab-pane space-y-4">
+
+      <!-- 本月花費統計視覺化比例長條圖 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-sm font-bold text-charcoal flex items-center gap-1.5">
@@ -605,49 +614,45 @@
           <span id="expenseMonthlyTotal" class="text-2xl font-bold text-terracotta">NT$ 0</span>
         </div>
 
-        <!-- 各分類佔比橫向長條圖 -->
         <div id="expenseCategoryChart" class="space-y-2.5"></div>
       </div>
 
       <!-- 新增花費紀錄表單 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
-        <div class="flex items-center justify-between mb-3">
-          <h2 id="expenseFormTitle" class="text-base font-bold text-charcoal flex items-center gap-2">
-            <span>💰</span> 新增花費紀錄
-          </h2>
-          <button type="button" id="expenseCancelEditBtn" onclick="resetExpenseForm()" class="hidden text-xs font-bold text-rose-500 hover:underline">取消編輯</button>
-        </div>
+        <h2 class="text-base font-bold text-charcoal mb-3 flex items-center gap-2">
+          <span>💰</span> 新增花費紀錄
+        </h2>
 
         <form id="expenseForm" onsubmit="handleExpenseSubmit(event)" class="space-y-4">
-          <input type="hidden" id="expenseEditId" value="" />
-
-          <!-- 日期與快捷按鈕 -->
+          <!-- 日期與日期快捷按鈕 -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="text-xs font-semibold text-charcoal-light">消費日期</label>
               <div class="flex gap-1">
-                <button type="button" onclick="applyDateShortcut('expenseDate', 0, false)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">今天</button>
-                <button type="button" onclick="applyDateShortcut('expenseDate', -1, false)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">昨天</button>
-                <button type="button" onclick="applyDateShortcut('expenseDate', -2, false)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">前天</button>
-                <button type="button" onclick="applyDateShortcut('expenseDate', -3, false)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-medium text-charcoal">3天前</button>
+                <button type="button" onclick="setDateShortcut('expenseDate', 0)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">今天</button>
+                <button type="button" onclick="setDateShortcut('expenseDate', -1)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">昨天</button>
+                <button type="button" onclick="setDateShortcut('expenseDate', -2)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">前天</button>
+                <button type="button" onclick="setDateShortcut('expenseDate', -3)" class="tap-btn px-2 py-0.5 rounded-lg bg-cream border border-[#E5DEC9] text-[11px] font-semibold text-charcoal">3天前</button>
               </div>
             </div>
             <input type="date" id="expenseDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
           </div>
 
-          <!-- 可點擊切換的分類選項按鈕 (直接綁定 onclick，確保在任何觸控裝置皆可立即切換) -->
+          <!-- 六大花費分類按鈕 (直接綁定 onclick 與即時提示) -->
           <div>
             <div class="flex items-center justify-between mb-2">
-              <label class="text-xs font-semibold text-charcoal-light">選擇花費分類</label>
-              <span class="text-[11px] text-terracotta font-bold">目前：<span id="selectedExpenseCatDisplay">主食糧食</span></span>
+              <label class="text-xs font-semibold text-charcoal-light">花費分類</label>
+              <span class="text-[11px] font-bold text-terracotta bg-terracotta-light px-2.5 py-0.5 rounded-full">
+                目前選中分類：<span id="selectedExpenseCatLabel">主食糧食</span>
+              </span>
             </div>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="selectExpenseCategory('主食糧食')" data-cat="主食糧食" class="tap-btn exp-cat-btn py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-terracotta text-white border-terracotta shadow-xs">🥣 主食糧食</button>
-              <button type="button" onclick="selectExpenseCategory('貓砂耗材')" data-cat="貓砂耗材" class="tap-btn exp-cat-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🪣 貓砂耗材</button>
-              <button type="button" onclick="selectExpenseCategory('醫療健檢')" data-cat="醫療健檢" class="tap-btn exp-cat-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🏥 醫療健檢</button>
-              <button type="button" onclick="selectExpenseCategory('玩具日用品')" data-cat="玩具日用品" class="tap-btn exp-cat-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🧶 玩具日用品</button>
-              <button type="button" onclick="selectExpenseCategory('零食保健')" data-cat="零食保健" class="tap-btn exp-cat-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">🐟 零食保健</button>
-              <button type="button" onclick="selectExpenseCategory('其他')" data-cat="其他" class="tap-btn exp-cat-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-cream text-charcoal border-[#E5DEC9]">📦 其他</button>
+            <div id="expenseCategoryChips" class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectExpenseCategory('主食糧食')" data-cat="主食糧食" class="expense-cat-btn tap-btn py-2.5 px-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta shadow-xs text-center">🥣 主食糧食</button>
+              <button type="button" onclick="selectExpenseCategory('貓砂耗材')" data-cat="貓砂耗材" class="expense-cat-btn tap-btn py-2.5 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] text-center">🪣 貓砂耗材</button>
+              <button type="button" onclick="selectExpenseCategory('醫療健檢')" data-cat="醫療健檢" class="expense-cat-btn tap-btn py-2.5 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] text-center">🏥 醫療健檢</button>
+              <button type="button" onclick="selectExpenseCategory('玩具日用品')" data-cat="玩具日用品" class="expense-cat-btn tap-btn py-2.5 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] text-center">🧶 玩具日用品</button>
+              <button type="button" onclick="selectExpenseCategory('零食保健')" data-cat="零食保健" class="expense-cat-btn tap-btn py-2.5 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] text-center">🐟 零食保健</button>
+              <button type="button" onclick="selectExpenseCategory('其他')" data-cat="其他" class="expense-cat-btn tap-btn py-2.5 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] text-center">📦 其他</button>
             </div>
             <input type="hidden" id="expenseCategory" value="主食糧食" />
           </div>
@@ -655,7 +660,7 @@
           <div class="grid grid-cols-3 gap-2.5">
             <div class="col-span-2">
               <label class="block text-xs font-semibold text-charcoal-light mb-1">品項名稱</label>
-              <input type="text" id="expenseItem" required placeholder="例：豆腐砂 6 入、主食罐" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+              <input type="text" id="expenseItem" required placeholder="例：豆腐砂 6 入、主食罐一箱" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-charcoal-light mb-1">金額 (NT$)</label>
@@ -665,25 +670,27 @@
 
           <div>
             <label class="block text-xs font-semibold text-charcoal-light mb-1">備註 (選填)</label>
-            <input type="text" id="expenseNotes" placeholder="例：寵物展優惠購入" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            <input type="text" id="expenseNotes" placeholder="例：寵物展或網購優惠" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
           </div>
 
-          <button type="submit" id="expenseSubmitBtn" class="tap-btn w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm shadow-sm">
-            新增花費紀錄
+          <button type="submit" class="tap-btn w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm shadow-sm">
+            儲存這筆花費
           </button>
         </form>
       </div>
 
       <!-- 該月花費明細列表 -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
-        <h3 class="text-sm font-bold text-charcoal mb-3">花費明細列表</h3>
+        <h3 class="text-sm font-bold text-charcoal mb-3">當月花費明細</h3>
         <div id="expenseHistoryList" class="space-y-2.5"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- 底部固定導覽列 (Bottom Navigation) -->
+  <!-- ========================================== -->
+  <!-- 底部固定導覽列 (Sticky Bottom Navigation)  -->
+  <!-- ========================================== -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EDE6DC] safe-bottom shadow-[0_-4px_20px_rgba(61,64,91,0.05)]">
     <div class="max-w-xl mx-auto grid grid-cols-5 px-1 pt-1.5 pb-1">
       <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn active flex flex-col items-center justify-center py-1 rounded-xl text-terracotta">
@@ -713,7 +720,7 @@
   <!-- 彈窗 1: 匯出 CSV 與資料備份 Modal          -->
   <!-- ========================================== -->
   <div id="backupModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-charcoal/50 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-xl space-y-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-xl space-y-4 animate-[fadeIn_0.2s_ease-out]">
       <div class="flex items-center justify-between border-b border-[#F2ECE4] pb-3">
         <h3 class="text-base font-bold text-charcoal">📤 秋秋資料匯出與備份</h3>
         <button type="button" onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-charcoal-light hover:text-charcoal">✕</button>
@@ -721,8 +728,8 @@
 
       <div class="space-y-3">
         <div class="bg-sage-light/60 border border-sage/30 rounded-2xl p-3.5">
-          <h4 class="text-xs font-bold text-sage-dark mb-1">匯出 CSV 試算表 (Excel 開啟不亂碼)</h4>
-          <p class="text-[11px] text-charcoal-light mb-3">內建 UTF-8 BOM 編碼，方便帶去動物醫院給獸醫看或月底結算。</p>
+          <h4 class="text-xs font-bold text-sage-dark mb-1">匯出 CSV 試算表 (支援 Excel / Google 試算表)</h4>
+          <p class="text-[11px] text-charcoal-light mb-3">已內建 UTF-8 BOM 編碼，手機或電腦打開繁體中文皆不會亂碼，喝水紀錄的進食狀況欄位已自動留白。</p>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="exportAllCSV()" class="tap-btn col-span-2 py-2.5 px-3 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-bold shadow-xs">
               📊 一鍵匯出「全部整合總表 CSV」
@@ -735,8 +742,8 @@
         </div>
 
         <div class="bg-cream border border-[#E5DEC9] rounded-2xl p-3.5">
-          <h4 class="text-xs font-bold text-charcoal mb-1">完整備份與還原 (JSON)</h4>
-          <p class="text-[11px] text-charcoal-light mb-2.5">換新手機或清除瀏覽器快取前，請先下載完整 JSON 備份檔。</p>
+          <h4 class="text-xs font-bold text-charcoal mb-1">完整備份與跨裝置轉移 (JSON)</h4>
+          <p class="text-[11px] text-charcoal-light mb-2.5">換新手機或清除瀏覽器前，請先下載完整備份檔，再於新手機匯入還原。</p>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="exportJSONBackup()" class="tap-btn py-2.5 px-3 rounded-xl bg-charcoal text-white text-xs font-bold">
               💾 下載 JSON 備份
@@ -769,7 +776,26 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- 彈窗 3: 自訂確認刪除視窗                   -->
+  <!-- 彈窗 3: 單筆紀錄編輯 Modal                 -->
+  <!-- ========================================== -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-charcoal/50 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-xl space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#F2ECE4] pb-3">
+        <h3 id="editModalTitle" class="text-base font-bold text-charcoal">✏️ 編輯紀錄</h3>
+        <button type="button" onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-charcoal-light">✕</button>
+      </div>
+      <form id="editForm" onsubmit="saveEditedRecord(event)" class="space-y-3.5">
+        <div id="editFormFields" class="space-y-3"></div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button type="button" onclick="closeEditModal()" class="tap-btn py-3 rounded-2xl bg-cream text-charcoal font-semibold text-xs">取消</button>
+          <button type="submit" class="tap-btn py-3 rounded-2xl bg-terracotta text-white font-bold text-xs">儲存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 彈窗 4: 自訂確認刪除視窗 (取代 confirm)    -->
   <!-- ========================================== -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 backdrop-blur-xs p-4">
     <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-xl space-y-4 text-center">
@@ -815,21 +841,26 @@
       weight: ''
     };
 
-    // 首頁目前選定的目標日期 (YYYY-MM-DD)
-    let selectedDashDate = '';
+    // 首頁目前檢視／補登日期 (YYYY-MM-DD)
+    let selectedDashboardDate = '';
+    // 待刪除與編輯暫存
     let pendingDelete = { category: null, id: null };
+    let editingRecord = { category: null, id: null };
 
+    // 廁所狀態分級對照表
     const TOILET_STATUS_MAP = {
-      '尿尿': ['尿塊正常', '尿量偏小', '尿塊偏大', '頻繁進出', '帶血異常'],
-      '便便': ['完美成型便', '偏軟便', '腹瀉拉稀', '便祕乾硬', '帶血異常']
+      '尿尿 💧': ['正常尿塊', '大尿塊', '偏少', '頻繁進出貓砂盆', '帶血/異常'],
+      '便便 💩': ['完美成型便', '偏軟便', '腹瀉水便', '便祕乾硬', '帶血/異常'],
+      '尿尿+便便 💧💩': ['尿便皆正常', '尿正常＋偏軟便', '尿正常＋便祕乾硬', '帶血/異常']
     };
 
+    // 花費分類顏色對照
     const EXPENSE_COLORS = {
       '主食糧食': '#E07A5F',
       '貓砂耗材': '#81B29A',
       '醫療健檢': '#3D405B',
       '玩具日用品': '#E29578',
-      '零食保健': '#F2CC8F',
+      '零食保健': '#D4A359',
       '其他': '#6D7194'
     };
 
@@ -838,9 +869,11 @@
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
       loadAllData();
-      selectedDashDate = getLocalDateString();
+      selectedDashboardDate = getLocalDateString();
       initDefaultDates();
-      selectToiletType('尿尿');
+      selectDietType('乾飼料');
+      selectToiletType('尿尿 💧');
+      selectExpenseCategory('主食糧食');
       previewNextDewormDate();
       renderAll();
     });
@@ -854,7 +887,7 @@
         appData.expense = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXPENSE)) || [];
         appData.weight = localStorage.getItem(STORAGE_KEYS.WEIGHT) || '';
       } catch (e) {
-        console.error('讀取本機資料失敗', e);
+        console.error('讀取 localStorage 失敗', e);
       }
     }
 
@@ -862,10 +895,11 @@
       try {
         localStorage.setItem(STORAGE_KEYS[category.toUpperCase()], JSON.stringify(appData[category]));
       } catch (e) {
-        showToast('儲存空間已滿，建議先下載 JSON 備份！');
+        showToast('儲存空間已滿，建議先匯出備份！');
       }
     }
 
+    // 日期時間輔助函式
     function getLocalDateString(dateObj = new Date()) {
       const pad = (n) => String(n).padStart(2, '0');
       return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
@@ -876,7 +910,7 @@
       return `${getLocalDateString(dateObj)}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
     }
 
-    function getOffsetDateString(offsetDays) {
+    function getDateWithOffset(offsetDays) {
       const d = new Date();
       d.setDate(d.getDate() + offsetDays);
       return getLocalDateString(d);
@@ -889,92 +923,200 @@
       const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
 
       document.getElementById('headerDateText').textContent = `${now.getMonth() + 1}月${now.getDate()}日 (週${weekDays[now.getDay()]})`;
+      document.getElementById('dashboardDateInput').value = todayStr;
       document.getElementById('dietDateTime').value = nowDateTimeStr;
       document.getElementById('toiletDateTime').value = nowDateTimeStr;
       document.getElementById('vetDate').value = todayStr;
       document.getElementById('dewormLastDate').value = todayStr;
       document.getElementById('expenseDate').value = todayStr;
       document.getElementById('expenseMonthFilter').value = todayStr.slice(0, 7);
-      document.getElementById('dashboardCustomDate').value = todayStr;
     }
 
-    // 表單日期快捷按鈕 (今天 / 昨天 / 前天 / 3天前)
-    function applyDateShortcut(inputId, offsetDays, isDateTime) {
-      const targetDateStr = getOffsetDateString(offsetDays);
-      const input = document.getElementById(inputId);
-      if (isDateTime) {
-        const currentTime = (input.value && input.value.includes('T')) ? input.value.split('T')[1] : getLocalDateTimeString().split('T')[1];
-        input.value = `${targetDateStr}T${currentTime}`;
-      } else {
-        input.value = targetDateStr;
-      }
-      showToast(`已將日期設為 ${targetDateStr}`);
+    // 日期快捷鍵設定 (datetime-local 與 date)
+    function setDateTimeShortcut(inputId, offsetDays) {
+      const targetDate = getDateWithOffset(offsetDays);
+      const currentVal = document.getElementById(inputId).value;
+      const timePart = currentVal && currentVal.includes('T') ? currentVal.split('T')[1] : getLocalDateTimeString().split('T')[1];
+      document.getElementById(inputId).value = `${targetDate}T${timePart}`;
+    }
+
+    function setDateShortcut(inputId, offsetDays) {
+      document.getElementById(inputId).value = getDateWithOffset(offsetDays);
     }
 
     // ==========================================
-    // 首頁補登日期切換控制
+    // 首頁補登日期切換列邏輯
     // ==========================================
-    function setDashboardDateOffset(offsetDays) {
-      selectedDashDate = getOffsetDateString(offsetDays);
-      document.getElementById('dashboardCustomDate').value = selectedDashDate;
-      updateDashboardDateUI(offsetDays);
+    function setDashboardOffset(offsetDays) {
+      selectedDashboardDate = getDateWithOffset(offsetDays);
+      document.getElementById('dashboardDateInput').value = selectedDashboardDate;
+      updateDashboardDateUI();
       renderHeaderAndDashboard();
     }
 
     function setDashboardCustomDate(dateStr) {
       if (!dateStr) return;
-      selectedDashDate = dateStr;
-      const todayStr = getLocalDateString();
-      const diff = getDaysDiffFromToday(dateStr);
-      updateDashboardDateUI(diff);
+      selectedDashboardDate = dateStr;
+      updateDashboardDateUI();
       renderHeaderAndDashboard();
     }
 
-    function updateDashboardDateUI(diffFromToday) {
-      const btn0 = document.getElementById('dashDateBtn0');
-      const btn1 = document.getElementById('dashDateBtn1');
-      const btn2 = document.getElementById('dashDateBtn2');
-      const activeCls = 'bg-terracotta text-white border-terracotta font-bold';
-      const inactiveCls = 'bg-cream text-charcoal border-[#E5DEC9] font-semibold';
+    function updateDashboardDateUI() {
+      const todayStr = getLocalDateString();
+      const yestStr = getDateWithOffset(-1);
+      const beforeYestStr = getDateWithOffset(-2);
 
-      [btn0, btn1, btn2].forEach(b => {
-        b.className = `tap-btn py-2 rounded-xl text-xs border transition ${inactiveCls}`;
+      // 重置三顆快捷按鈕樣式
+      ['0', '-1', '-2'].forEach(key => {
+        const btn = document.getElementById(`dash-day-${key}`);
+        btn.className = 'tap-btn py-2 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]';
       });
 
-      if (diffFromToday === 0) btn0.className = `tap-btn py-2 rounded-xl text-xs border transition ${activeCls}`;
-      else if (diffFromToday === -1) btn1.className = `tap-btn py-2 rounded-xl text-xs border transition ${activeCls}`;
-      else if (diffFromToday === -2) btn2.className = `tap-btn py-2 rounded-xl text-xs border transition ${activeCls}`;
+      let activeKey = null;
+      if (selectedDashboardDate === todayStr) activeKey = '0';
+      else if (selectedDashboardDate === yestStr) activeKey = '-1';
+      else if (selectedDashboardDate === beforeYestStr) activeKey = '-2';
 
-      const todayStr = getLocalDateString();
-      const isBackfill = selectedDashDate !== todayStr;
-      const badge = document.getElementById('backfillModeBadge');
-      const resetBtn = document.getElementById('resetTodayBtn');
-      const label = document.getElementById('selectedDashDateLabel');
-      const statsTitle = document.getElementById('dashStatsTitle');
-      const quickTarget = document.getElementById('quickLogTargetText');
+      if (activeKey !== null) {
+        const activeBtn = document.getElementById(`dash-day-${activeKey}`);
+        activeBtn.className = 'tap-btn py-2 px-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta';
+      }
 
-      let friendlyName = selectedDashDate;
-      if (diffFromToday === 0) friendlyName = `${selectedDashDate} (今天)`;
-      else if (diffFromToday === -1) friendlyName = `${selectedDashDate} (昨天)`;
-      else if (diffFromToday === -2) friendlyName = `${selectedDashDate} (前天)`;
+      const modeBadge = document.getElementById('dashboardModeBadge');
+      const noticeBar = document.getElementById('backfillNoticeBar');
+      const statsTitle = document.getElementById('dashboardStatsTitle');
+      const quickTarget = document.getElementById('quickLogTargetLabel');
+      const timelineTitle = document.getElementById('timelineSectionTitle');
 
-      label.textContent = friendlyName;
-
-      if (isBackfill) {
-        badge.classList.remove('hidden');
-        resetBtn.classList.remove('hidden');
-        statsTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-ambercat-dark"></span> ${selectedDashDate} 補登快報`;
-        quickTarget.textContent = `補登寫入：${selectedDashDate}`;
+      if (selectedDashboardDate === todayStr) {
+        modeBadge.textContent = '今天即時模式';
+        modeBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sage-light text-sage-dark';
+        noticeBar.classList.add('hidden');
+        statsTitle.textContent = '秋秋今日快報';
+        quickTarget.textContent = '寫入：今天';
+        timelineTitle.textContent = '秋秋最近動態時間軸';
       } else {
-        badge.classList.add('hidden');
-        resetBtn.classList.add('hidden');
-        statsTitle.innerHTML = `<span class="w-2 h-2 rounded-full bg-terracotta"></span> 秋秋今日快報`;
-        quickTarget.textContent = `寫入：今天`;
+        const label = selectedDashboardDate === yestStr ? `昨天 (${selectedDashboardDate})` :
+                      selectedDashboardDate === beforeYestStr ? `前天 (${selectedDashboardDate})` : selectedDashboardDate;
+        modeBadge.textContent = '補登過去紀錄中';
+        modeBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-ambercat-light text-ambercat-dark';
+        document.getElementById('backfillDateLabel').textContent = label;
+        noticeBar.classList.remove('hidden');
+        statsTitle.textContent = `${label} 紀錄統計`;
+        quickTarget.textContent = `補登寫入：${selectedDashboardDate}`;
+        timelineTitle.textContent = `${selectedDashboardDate} 當天紀錄明細`;
       }
     }
 
     // ==========================================
-    // 驅蟲日期計算與管理邏輯
+    // 飲食表單交互 (選擇「💧 喝水」自動隱藏進食狀況)
+    // ==========================================
+    function selectDietType(typeVal) {
+      document.getElementById('dietType').value = typeVal;
+      document.querySelectorAll('.diet-type-btn').forEach(btn => {
+        if (btn.dataset.val === typeVal) {
+          btn.className = 'diet-type-btn tap-btn px-3.5 py-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta shadow-xs';
+        } else {
+          btn.className = 'diet-type-btn tap-btn px-3.5 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]';
+        }
+      });
+
+      const statusSection = document.getElementById('dietStatusSection');
+      const amountLabel = document.getElementById('dietAmountLabel');
+      const amountInput = document.getElementById('dietAmount');
+      const brandLabel = document.getElementById('dietBrandLabel');
+      const brandInput = document.getElementById('dietBrand');
+      const submitBtn = document.getElementById('dietSubmitBtn');
+
+      if (typeVal === '💧 喝水') {
+        // 關鍵邏輯：選擇喝水時自動隱藏進食狀況
+        statusSection.classList.add('hidden');
+        amountLabel.textContent = '飲水量 (ml)';
+        amountInput.placeholder = '例：30';
+        brandLabel.textContent = '飲水方式 (選填)';
+        brandInput.placeholder = '例：流動飲水機 / 針筒餵水';
+        submitBtn.textContent = '儲存秋秋的喝水紀錄 💧';
+      } else {
+        // 切回食物類型時重新顯示進食狀況
+        statusSection.classList.remove('hidden');
+        amountLabel.textContent = '份量 (g)';
+        amountInput.placeholder = '例：40';
+        brandLabel.textContent = '品牌 / 口味名稱';
+        brandInput.placeholder = '例：法米納雞肉石榴 / 汪喵主食罐';
+        submitBtn.textContent = '儲存秋秋的飲食紀錄';
+      }
+    }
+
+    function selectDietStatus(statusVal) {
+      document.getElementById('dietStatus').value = statusVal;
+      document.querySelectorAll('.diet-status-btn').forEach(btn => {
+        if (btn.dataset.val === statusVal) {
+          btn.className = 'diet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta shadow-xs';
+        } else {
+          btn.className = 'diet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]';
+        }
+      });
+    }
+
+    // ==========================================
+    // 廁所表單交互
+    // ==========================================
+    function selectToiletType(typeVal) {
+      document.getElementById('toiletType').value = typeVal;
+      document.querySelectorAll('.toilet-type-btn').forEach(btn => {
+        if (btn.dataset.val === typeVal) {
+          btn.className = 'toilet-type-btn tap-btn py-3 rounded-2xl text-xs font-bold border bg-terracotta text-white border-terracotta shadow-xs text-center';
+        } else {
+          btn.className = 'toilet-type-btn tap-btn py-3 rounded-2xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] text-center';
+        }
+      });
+      updateToiletStatusOptions(typeVal);
+    }
+
+    function updateToiletStatusOptions(toiletType) {
+      const container = document.getElementById('toiletStatusChips');
+      const hiddenInput = document.getElementById('toiletStatus');
+      const options = TOILET_STATUS_MAP[toiletType] || [];
+
+      container.innerHTML = '';
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.val = opt;
+        btn.textContent = opt;
+        btn.className = idx === 0
+          ? 'toilet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta shadow-xs'
+          : 'toilet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]';
+        btn.addEventListener('click', () => {
+          container.querySelectorAll('.toilet-status-btn').forEach(b => {
+            b.className = 'toilet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9]';
+          });
+          btn.className = 'toilet-status-btn tap-btn px-3 py-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta shadow-xs';
+          hiddenInput.value = opt;
+        });
+        container.appendChild(btn);
+      });
+
+      hiddenInput.value = options[0] || '';
+    }
+
+    // ==========================================
+    // 花費分類按鈕切換 (確保手機與電腦點擊順暢)
+    // ==========================================
+    function selectExpenseCategory(catVal) {
+      document.getElementById('expenseCategory').value = catVal;
+      document.getElementById('selectedExpenseCatLabel').textContent = catVal;
+      document.querySelectorAll('.expense-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === catVal) {
+          btn.className = 'expense-cat-btn tap-btn py-2.5 px-2 rounded-xl text-xs font-bold border bg-terracotta text-white border-terracotta shadow-xs text-center';
+        } else {
+          btn.className = 'expense-cat-btn tap-btn py-2.5 px-2 rounded-xl text-xs font-semibold border bg-cream text-charcoal border-[#E5DEC9] text-center';
+        }
+      });
+    }
+
+    // ==========================================
+    // 驅蟲排程計算與日曆匯出 (.ics)
     // ==========================================
     function calculateNextDewormDate(lastDateStr, cycle, customDays = 30) {
       if (!lastDateStr) return '';
@@ -996,7 +1138,7 @@
     }
 
     function getDaysDiffFromToday(targetDateStr) {
-      if (!targetDateStr) return 0;
+      if (!targetDateStr) return null;
       const todayStr = getLocalDateString();
       const [ty, tm, td] = todayStr.split('-').map(Number);
       const [ny, nm, nd] = targetDateStr.split('-').map(Number);
@@ -1069,17 +1211,17 @@
       appData.vet.unshift({
         id: Date.now().toString(),
         date: todayStr,
-        clinic: '居家定期驅蟲',
         weight: '',
-        advice: `完成驅蟲：${item.brand}（下次提醒日：${newNextDate}）`,
-        cost: 0,
+        clinic: '居家定期防護',
+        reason: `完成驅蟲：${item.brand}`,
+        advice: `已完成本次驅蟲投藥，下次預計提醒日為 ${newNextDate}`,
         nextDate: newNextDate
       });
       appData.vet.sort((a, b) => b.date.localeCompare(a.date));
       saveCategoryData('vet');
 
       renderAll();
-      showToast(`完成「${item.brand}」！下次提醒：${newNextDate} 🎉`);
+      showToast(`秋秋已完成「${item.brand}」，下次提醒：${newNextDate} 🎉`);
     }
 
     function downloadDewormICS(id) {
@@ -1091,13 +1233,13 @@
       const icsLines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//QiuQiu Care Tracker//Deworming//ZH',
+        'PRODID:-//QiuQiu Care Tracker//Deworming Reminder//ZH',
         'BEGIN:VEVENT',
         `UID:qiuqiu-deworm-${item.id}-${dateCompact}@qiuqiucare`,
         `DTSTAMP:${nowStamp}`,
         `DTSTART;VALUE=DATE:${dateCompact}`,
         `SUMMARY:🐱 秋秋定期驅蟲提醒 (${item.brand})`,
-        `DESCRIPTION:今天該幫三花虎斑貓「秋秋」點/吃驅蟲藥囉！品牌：${item.brand}`,
+        `DESCRIPTION:今天該幫三花虎斑貓「秋秋」點/吃驅蟲藥囉！使用品牌：${item.brand}（上次日期：${item.lastDate}）`,
         'BEGIN:VALARM',
         'TRIGGER:-PT15H',
         'ACTION:DISPLAY',
@@ -1116,11 +1258,11 @@
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      showToast('已下載行事曆檔，點擊即可加入手機日曆 📅');
+      showToast('已下載行事曆提醒檔，點擊即可加入手機日曆 📅');
     }
 
     // ==========================================
-    // 選項切換控制 (確保所有按鈕直接點選皆穩定有反應)
+    // 分頁切換與一鍵快速記錄
     // ==========================================
     function switchTab(tabName) {
       document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
@@ -1137,260 +1279,125 @@
       activeBtn.classList.remove('text-charcoal-light');
       activeBtn.querySelector('span:last-child').classList.replace('font-medium', 'font-bold');
 
+      // 若首頁處於補登某日狀態，切換到分頁時自動帶入該日方便繼續補登
+      const currentTimePart = getLocalDateTimeString().split('T')[1];
+      if (tabName === 'diet') document.getElementById('dietDateTime').value = `${selectedDashboardDate}T${currentTimePart}`;
+      if (tabName === 'toilet') document.getElementById('toiletDateTime').value = `${selectedDashboardDate}T${currentTimePart}`;
+      if (tabName === 'vet') document.getElementById('vetDate').value = selectedDashboardDate;
+      if (tabName === 'expense') document.getElementById('expenseDate').value = selectedDashboardDate;
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 通用選項切換 (飲食類型、進食狀況)
-    function selectOption(fieldId, val) {
-      document.getElementById(fieldId).value = val;
-      document.querySelectorAll(`.opt-${fieldId}`).forEach(btn => {
-        if (btn.dataset.val === val) {
-          btn.classList.add('bg-terracotta', 'text-white', 'border-terracotta');
-          btn.classList.remove('bg-cream', 'text-charcoal', 'border-[#E5DEC9]');
-        } else {
-          btn.classList.remove('bg-terracotta', 'text-white', 'border-terracotta');
-          btn.classList.add('bg-cream', 'text-charcoal', 'border-[#E5DEC9]');
-        }
-      });
-    }
-
-    // 廁所類型與狀態連動
-    function selectToiletType(typeVal) {
-      document.getElementById('toiletType').value = typeVal;
-      document.querySelectorAll('.opt-toiletType').forEach(btn => {
-        if (btn.dataset.val === typeVal) {
-          btn.classList.add('bg-terracotta', 'text-white', 'border-terracotta');
-          btn.classList.remove('bg-cream', 'text-charcoal', 'border-[#E5DEC9]');
-        } else {
-          btn.classList.remove('bg-terracotta', 'text-white', 'border-terracotta');
-          btn.classList.add('bg-cream', 'text-charcoal', 'border-[#E5DEC9]');
-        }
-      });
-
-      const container = document.getElementById('toiletStatusGroup');
-      const options = TOILET_STATUS_MAP[typeVal] || [];
-      container.innerHTML = options.map((opt, idx) => `
-        <button type="button" onclick="selectToiletStatus('${opt}')" data-val="${opt}" class="tap-btn opt-toiletStatus px-3 py-2 rounded-xl text-xs font-semibold border transition ${idx === 0 ? 'bg-terracotta text-white border-terracotta' : 'bg-cream text-charcoal border-[#E5DEC9]'}">
-          ${opt}
-        </button>
-      `).join('');
-      document.getElementById('toiletStatus').value = options[0] || '';
-    }
-
-    function selectToiletStatus(statusVal) {
-      document.getElementById('toiletStatus').value = statusVal;
-      document.querySelectorAll('.opt-toiletStatus').forEach(btn => {
-        if (btn.dataset.val === statusVal) {
-          btn.classList.add('bg-terracotta', 'text-white', 'border-terracotta');
-          btn.classList.remove('bg-cream', 'text-charcoal', 'border-[#E5DEC9]');
-        } else {
-          btn.classList.remove('bg-terracotta', 'text-white', 'border-terracotta');
-          btn.classList.add('bg-cream', 'text-charcoal', 'border-[#E5DEC9]');
-        }
-      });
-    }
-
-    // 花費分類按鈕切換 (重點確保點擊即時高亮選取與更新狀態)
-    function selectExpenseCategory(catName) {
-      document.getElementById('expenseCategory').value = catName;
-      const displayEl = document.getElementById('selectedExpenseCatDisplay');
-      if (displayEl) displayEl.textContent = catName;
-
-      document.querySelectorAll('.exp-cat-btn').forEach(btn => {
-        if (btn.getAttribute('data-cat') === catName) {
-          btn.classList.remove('bg-cream', 'text-charcoal', 'border-[#E5DEC9]', 'font-semibold');
-          btn.classList.add('bg-terracotta', 'text-white', 'border-terracotta', 'font-bold', 'shadow-xs');
-        } else {
-          btn.classList.remove('bg-terracotta', 'text-white', 'border-terracotta', 'font-bold', 'shadow-xs');
-          btn.classList.add('bg-cream', 'text-charcoal', 'border-[#E5DEC9]', 'font-semibold');
-        }
-      });
-    }
-
-    // ==========================================
-    // 一鍵快速紀錄 (支援寫入首頁選定日期)
-    // ==========================================
-    function quickLog(category, type, status) {
-      const nowTime = getLocalDateTimeString().split('T')[1];
-      const targetDateTime = `${selectedDashDate}T${nowTime}`;
+    function quickLog(category, type, status, defaultAmount = '') {
+      const timePart = getLocalDateTimeString().split('T')[1];
+      const targetDateTime = `${selectedDashboardDate}T${timePart}`;
       const id = Date.now().toString();
+      const isBackfill = selectedDashboardDate !== getLocalDateString();
 
       if (category === 'diet') {
+        const isWater = type.includes('喝水');
         appData.diet.unshift({
           id,
           dateTime: targetDateTime,
           type,
           brand: '',
-          amount: '',
-          status,
-          notes: selectedDashDate === getLocalDateString() ? '首頁快速記錄' : '首頁補登記錄'
+          amount: defaultAmount,
+          // 關鍵邏輯：喝水紀錄不帶入進食狀況
+          status: isWater ? '' : status,
+          notes: isBackfill ? '補登快速記錄' : ''
         });
         appData.diet.sort((a, b) => b.dateTime.localeCompare(a.dateTime));
         saveCategoryData('diet');
-        showToast(`已記錄 ${selectedDashDate}：${type} (${status})`);
+        showToast(isWater ? `已記錄秋秋喝水 (${defaultAmount}ml) 💧` : `已記錄秋秋：${type} (${status})`);
       } else if (category === 'toilet') {
         appData.toilet.unshift({
           id,
           dateTime: targetDateTime,
           type,
           status,
-          notes: selectedDashDate === getLocalDateString() ? '首頁快速記錄' : '首頁補登記錄'
+          notes: isBackfill ? '補登快速記錄' : ''
         });
         appData.toilet.sort((a, b) => b.dateTime.localeCompare(a.dateTime));
         saveCategoryData('toilet');
-        showToast(`已記錄 ${selectedDashDate}：${type} (${status})`);
+        showToast(`已記錄秋秋：${type} (${status})`);
       }
 
       renderAll();
     }
 
     // ==========================================
-    // 表單新增 / 編輯送出與重置
+    // 表單送出處理 (Diet / Toilet / Vet / Expense)
     // ==========================================
     function handleDietSubmit(e) {
       e.preventDefault();
-      const editId = document.getElementById('dietEditId').value;
+      const typeVal = document.getElementById('dietType').value;
+      const isWater = typeVal === '💧 喝水';
+
       const entry = {
-        id: editId || Date.now().toString(),
-        dateTime: document.getElementById('dietDateTime').value,
-        type: document.getElementById('dietType').value,
+        id: Date.now().toString(),
+        type: typeVal,
         brand: document.getElementById('dietBrand').value.trim(),
         amount: document.getElementById('dietAmount').value.trim(),
-        status: document.getElementById('dietStatus').value,
+        // 關鍵邏輯：喝水紀錄不儲存進食狀況
+        status: isWater ? '' : document.getElementById('dietStatus').value,
+        dateTime: document.getElementById('dietDateTime').value,
         notes: document.getElementById('dietNotes').value.trim()
       };
 
-      if (editId) {
-        const idx = appData.diet.findIndex(item => item.id === editId);
-        if (idx !== -1) appData.diet[idx] = entry;
-      } else {
-        appData.diet.unshift(entry);
-      }
-
+      appData.diet.unshift(entry);
       appData.diet.sort((a, b) => b.dateTime.localeCompare(a.dateTime));
       saveCategoryData('diet');
-      resetDietForm();
-      renderAll();
-      showToast(editId ? '已更新飲食紀錄 🥣' : '已儲存秋秋的飲食紀錄 🥣');
-    }
 
-    function editDiet(id) {
-      const item = appData.diet.find(d => d.id === id);
-      if (!item) return;
-      switchTab('diet');
-      document.getElementById('dietEditId').value = item.id;
-      document.getElementById('dietDateTime').value = item.dateTime;
-      selectOption('dietType', item.type);
-      document.getElementById('dietBrand').value = item.brand || '';
-      document.getElementById('dietAmount').value = item.amount || '';
-      selectOption('dietStatus', item.status);
-      document.getElementById('dietNotes').value = item.notes || '';
-      document.getElementById('dietFormTitle').innerHTML = '<span>✏️</span> 編輯飲食紀錄';
-      document.getElementById('dietSubmitBtn').textContent = '更新飲食紀錄';
-      document.getElementById('dietCancelEditBtn').classList.remove('hidden');
-    }
-
-    function resetDietForm() {
-      document.getElementById('dietEditId').value = '';
-      document.getElementById('dietDateTime').value = getLocalDateTimeString();
-      selectOption('dietType', '乾飼料');
       document.getElementById('dietBrand').value = '';
       document.getElementById('dietAmount').value = '';
-      selectOption('dietStatus', '全吃完');
       document.getElementById('dietNotes').value = '';
-      document.getElementById('dietFormTitle').innerHTML = '<span>🥣</span> 新增飲食 / 喝水紀錄';
-      document.getElementById('dietSubmitBtn').textContent = '儲存秋秋的飲食紀錄';
-      document.getElementById('dietCancelEditBtn').classList.add('hidden');
+      document.getElementById('dietDateTime').value = getLocalDateTimeString();
+
+      renderAll();
+      showToast(isWater ? '已儲存秋秋的喝水紀錄 💧' : '已儲存秋秋的飲食紀錄 🥣');
     }
 
     function handleToiletSubmit(e) {
       e.preventDefault();
-      const editId = document.getElementById('toiletEditId').value;
       const entry = {
-        id: editId || Date.now().toString(),
-        dateTime: document.getElementById('toiletDateTime').value,
+        id: Date.now().toString(),
         type: document.getElementById('toiletType').value,
         status: document.getElementById('toiletStatus').value,
+        dateTime: document.getElementById('toiletDateTime').value,
         notes: document.getElementById('toiletNotes').value.trim()
       };
 
-      if (editId) {
-        const idx = appData.toilet.findIndex(item => item.id === editId);
-        if (idx !== -1) appData.toilet[idx] = entry;
-      } else {
-        appData.toilet.unshift(entry);
-      }
-
+      appData.toilet.unshift(entry);
       appData.toilet.sort((a, b) => b.dateTime.localeCompare(a.dateTime));
       saveCategoryData('toilet');
-      resetToiletForm();
-      renderAll();
-      showToast(editId ? '已更新如廁紀錄 🚽' : '已儲存秋秋的如廁紀錄 🚽');
-    }
 
-    function editToilet(id) {
-      const item = appData.toilet.find(t => t.id === id);
-      if (!item) return;
-      switchTab('toilet');
-      document.getElementById('toiletEditId').value = item.id;
-      document.getElementById('toiletDateTime').value = item.dateTime;
-      selectToiletType(item.type);
-      selectToiletStatus(item.status);
-      document.getElementById('toiletNotes').value = item.notes || '';
-      document.getElementById('toiletFormTitle').innerHTML = '<span>✏️</span> 編輯如廁紀錄';
-      document.getElementById('toiletSubmitBtn').textContent = '更新如廁紀錄';
-      document.getElementById('toiletCancelEditBtn').classList.remove('hidden');
-    }
-
-    function resetToiletForm() {
-      document.getElementById('toiletEditId').value = '';
-      document.getElementById('toiletDateTime').value = getLocalDateTimeString();
-      selectToiletType('尿尿');
       document.getElementById('toiletNotes').value = '';
-      document.getElementById('toiletFormTitle').innerHTML = '<span>🚽</span> 新增上廁所紀錄';
-      document.getElementById('toiletSubmitBtn').textContent = '儲存秋秋的如廁紀錄';
-      document.getElementById('toiletCancelEditBtn').classList.add('hidden');
+      document.getElementById('toiletDateTime').value = getLocalDateTimeString();
+
+      renderAll();
+      showToast('已儲存秋秋的如廁紀錄 🚽');
     }
 
     function handleVetSubmit(e) {
       e.preventDefault();
-      const editId = document.getElementById('vetEditId').value;
-      const weightVal = document.getElementById('vetWeight').value.trim();
-      const costVal = Number(document.getElementById('vetCost').value) || 0;
       const dateVal = document.getElementById('vetDate').value;
+      const weightVal = document.getElementById('vetWeight').value.trim();
       const clinicVal = document.getElementById('vetClinic').value.trim();
-      const adviceVal = document.getElementById('vetAdvice').value.trim();
+      const reasonVal = document.getElementById('vetReason').value.trim();
+      const feeVal = Number(document.getElementById('vetFee').value) || 0;
 
       const entry = {
-        id: editId || Date.now().toString(),
+        id: Date.now().toString(),
         date: dateVal,
-        clinic: clinicVal,
         weight: weightVal,
-        advice: adviceVal,
-        cost: costVal,
+        clinic: clinicVal,
+        reason: reasonVal,
+        advice: document.getElementById('vetAdvice').value.trim(),
         nextDate: document.getElementById('vetNextDate').value
       };
 
-      if (editId) {
-        const idx = appData.vet.findIndex(item => item.id === editId);
-        if (idx !== -1) appData.vet[idx] = entry;
-      } else {
-        appData.vet.unshift(entry);
-        // 若新增就醫時有勾選同步花費且金額 > 0
-        if (costVal > 0 && document.getElementById('vetSyncExpense').checked) {
-          appData.expense.unshift({
-            id: (Date.now() + 1).toString(),
-            date: dateVal,
-            category: '醫療健檢',
-            item: clinicVal ? `${clinicVal} 看診` : adviceVal.slice(0, 15),
-            amount: costVal,
-            notes: adviceVal
-          });
-          appData.expense.sort((a, b) => b.date.localeCompare(a.date));
-          saveCategoryData('expense');
-        }
-      }
-
+      appData.vet.unshift(entry);
       appData.vet.sort((a, b) => b.date.localeCompare(a.date));
       saveCategoryData('vet');
 
@@ -1399,59 +1406,43 @@
         localStorage.setItem(STORAGE_KEYS.WEIGHT, weightVal);
       }
 
-      resetVetForm();
-      renderAll();
-      showToast(editId ? '已更新就醫紀錄 🩺' : '已儲存就醫與體重紀錄 🩺');
-    }
+      // 若有填寫醫療花費，同步寫入花費帳本
+      if (feeVal > 0) {
+        appData.expense.unshift({
+          id: (Date.now() + 1).toString(),
+          category: '醫療健檢',
+          item: `${clinicVal ? clinicVal + ' - ' : ''}${reasonVal}`,
+          amount: feeVal,
+          date: dateVal,
+          notes: '由就醫紀錄同步'
+        });
+        appData.expense.sort((a, b) => b.date.localeCompare(a.date));
+        saveCategoryData('expense');
+      }
 
-    function editVet(id) {
-      const item = appData.vet.find(v => v.id === id);
-      if (!item) return;
-      switchTab('vet');
-      document.getElementById('vetEditId').value = item.id;
-      document.getElementById('vetDate').value = item.date;
-      document.getElementById('vetClinic').value = item.clinic || '';
-      document.getElementById('vetWeight').value = item.weight || '';
-      document.getElementById('vetAdvice').value = item.advice || '';
-      document.getElementById('vetCost').value = item.cost || '';
-      document.getElementById('vetNextDate').value = item.nextDate || '';
-      document.getElementById('vetFormTitle').innerHTML = '<span>✏️</span> 編輯就醫紀錄';
-      document.getElementById('vetSubmitBtn').textContent = '更新就醫紀錄';
-      document.getElementById('vetCancelEditBtn').classList.remove('hidden');
-    }
-
-    function resetVetForm() {
-      document.getElementById('vetEditId').value = '';
-      document.getElementById('vetDate').value = getLocalDateString();
-      document.getElementById('vetClinic').value = '';
       document.getElementById('vetWeight').value = '';
+      document.getElementById('vetClinic').value = '';
+      document.getElementById('vetReason').value = '';
+      document.getElementById('vetFee').value = '';
       document.getElementById('vetAdvice').value = '';
-      document.getElementById('vetCost').value = '';
       document.getElementById('vetNextDate').value = '';
-      document.getElementById('vetFormTitle').innerHTML = '<span>🩺</span> 新增就醫 / 體重紀錄';
-      document.getElementById('vetSubmitBtn').textContent = '儲存秋秋的就醫紀錄';
-      document.getElementById('vetCancelEditBtn').classList.add('hidden');
+
+      renderAll();
+      showToast(feeVal > 0 ? '已儲存就醫紀錄並同步醫療花費 🩺💰' : '已儲存秋秋的就醫紀錄 🩺');
     }
 
     function handleExpenseSubmit(e) {
       e.preventDefault();
-      const editId = document.getElementById('expenseEditId').value;
       const entry = {
-        id: editId || Date.now().toString(),
-        date: document.getElementById('expenseDate').value,
+        id: Date.now().toString(),
         category: document.getElementById('expenseCategory').value,
         item: document.getElementById('expenseItem').value.trim(),
         amount: Number(document.getElementById('expenseAmount').value) || 0,
+        date: document.getElementById('expenseDate').value,
         notes: document.getElementById('expenseNotes').value.trim()
       };
 
-      if (editId) {
-        const idx = appData.expense.findIndex(item => item.id === editId);
-        if (idx !== -1) appData.expense[idx] = entry;
-      } else {
-        appData.expense.unshift(entry);
-      }
-
+      appData.expense.unshift(entry);
       appData.expense.sort((a, b) => b.date.localeCompare(a.date));
       saveCategoryData('expense');
 
@@ -1459,44 +1450,234 @@
         document.getElementById('expenseMonthFilter').value = entry.date.slice(0, 7);
       }
 
-      resetExpenseForm();
-      renderAll();
-      showToast(editId ? '已更新花費紀錄 💰' : `已新增花費 NT$ ${entry.amount.toLocaleString()} 💰`);
-    }
-
-    function editExpense(id) {
-      const item = appData.expense.find(ex => ex.id === id);
-      if (!item) return;
-      switchTab('expense');
-      document.getElementById('expenseEditId').value = item.id;
-      document.getElementById('expenseDate').value = item.date;
-      selectExpenseCategory(item.category);
-      document.getElementById('expenseItem').value = item.item;
-      document.getElementById('expenseAmount').value = item.amount;
-      document.getElementById('expenseNotes').value = item.notes || '';
-      document.getElementById('expenseFormTitle').innerHTML = '<span>✏️</span> 編輯花費紀錄';
-      document.getElementById('expenseSubmitBtn').textContent = '更新花費紀錄';
-      document.getElementById('expenseCancelEditBtn').classList.remove('hidden');
-    }
-
-    function resetExpenseForm() {
-      document.getElementById('expenseEditId').value = '';
-      document.getElementById('expenseDate').value = getLocalDateString();
-      selectExpenseCategory('主食糧食');
       document.getElementById('expenseItem').value = '';
       document.getElementById('expenseAmount').value = '';
       document.getElementById('expenseNotes').value = '';
-      document.getElementById('expenseFormTitle').innerHTML = '<span>💰</span> 新增花費紀錄';
-      document.getElementById('expenseSubmitBtn').textContent = '新增花費紀錄';
-      document.getElementById('expenseCancelEditBtn').classList.add('hidden');
+
+      renderAll();
+      showToast(`已記錄 [${entry.category}] NT$ ${entry.amount.toLocaleString()} 💰`);
     }
 
     // ==========================================
-    // 渲染畫面邏輯
+    // 單筆紀錄編輯功能 (Edit Modal)
+    // ==========================================
+    function openEditModal(category, id) {
+      const list = appData[category];
+      if (!Array.isArray(list)) return;
+      const item = list.find(r => r.id === id);
+      if (!item) return;
+
+      editingRecord = { category, id };
+      const container = document.getElementById('editFormFields');
+      const titleEl = document.getElementById('editModalTitle');
+
+      if (category === 'diet') {
+        const isWater = item.type.includes('喝水');
+        titleEl.textContent = isWater ? '✏️ 編輯喝水紀錄' : '✏️ 編輯飲食紀錄';
+        container.innerHTML = `
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">日期與時間</label>
+            <input type="datetime-local" id="editDietDateTime" value="${escapeHTML(item.dateTime)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">類型</label>
+            <select id="editDietType" onchange="toggleEditDietStatus(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm">
+              ${['乾飼料', '主食罐', '副食罐', '凍乾', '零食', '💧 喝水'].map(t => `<option value="${t}" ${item.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">${isWater ? '飲水方式' : '品牌/口味'}</label>
+              <input type="text" id="editDietBrand" value="${escapeHTML(item.brand || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">${isWater ? '水量 (ml)' : '份量 (g)'}</label>
+              <input type="number" step="any" id="editDietAmount" value="${escapeHTML(item.amount || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+          </div>
+          <div id="editDietStatusWrap" class="${isWater ? 'hidden' : ''}">
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">進食狀況</label>
+            <select id="editDietStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm">
+              ${['全部吃光 😋', '剩一半 😐', '吃一點 🤏', '沒吃 😟', '嘔吐 🤮'].map(s => `<option value="${s}" ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">備註</label>
+            <input type="text" id="editDietNotes" value="${escapeHTML(item.notes || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+        `;
+      } else if (category === 'toilet') {
+        titleEl.textContent = '✏️ 編輯如廁紀錄';
+        container.innerHTML = `
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">日期與時間</label>
+            <input type="datetime-local" id="editToiletDateTime" value="${escapeHTML(item.dateTime)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">項目</label>
+            <select id="editToiletType" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm">
+              ${['尿尿 💧', '便便 💩', '尿尿+便便 💧💩'].map(t => `<option value="${t}" ${item.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">狀態觀察</label>
+            <input type="text" id="editToiletStatus" value="${escapeHTML(item.status || '')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">備註</label>
+            <input type="text" id="editToiletNotes" value="${escapeHTML(item.notes || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+        `;
+      } else if (category === 'vet') {
+        titleEl.textContent = '✏️ 編輯就醫紀錄';
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">看診日期</label>
+              <input type="date" id="editVetDate" value="${escapeHTML(item.date)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">體重 (kg)</label>
+              <input type="number" step="0.01" id="editVetWeight" value="${escapeHTML(item.weight || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">動物醫院</label>
+            <input type="text" id="editVetClinic" value="${escapeHTML(item.clinic || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">就醫原因</label>
+            <input type="text" id="editVetReason" value="${escapeHTML(item.reason || '')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">醫囑與用藥</label>
+            <textarea id="editVetAdvice" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm">${escapeHTML(item.advice || '')}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">下次提醒日期</label>
+            <input type="date" id="editVetNextDate" value="${escapeHTML(item.nextDate || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+        `;
+      } else if (category === 'expense') {
+        titleEl.textContent = '✏️ 編輯花費紀錄';
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">消費日期</label>
+              <input type="date" id="editExpDate" value="${escapeHTML(item.date)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">分類</label>
+              <select id="editExpCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm">
+                ${['主食糧食', '貓砂耗材', '醫療健檢', '玩具日用品', '零食保健', '其他'].map(c => `<option value="${c}" ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">品項名稱</label>
+              <input type="text" id="editExpItem" value="${escapeHTML(item.item)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">金額</label>
+              <input type="number" id="editExpAmount" value="${escapeHTML(item.amount)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">備註</label>
+            <input type="text" id="editExpNotes" value="${escapeHTML(item.notes || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('editModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function toggleEditDietStatus(typeVal) {
+      const wrap = document.getElementById('editDietStatusWrap');
+      if (!wrap) return;
+      if (typeVal.includes('喝水')) wrap.classList.add('hidden');
+      else wrap.classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      editingRecord = { category: null, id: null };
+      const modal = document.getElementById('editModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveEditedRecord(e) {
+      e.preventDefault();
+      const { category, id } = editingRecord;
+      if (!category || !id) return;
+
+      const idx = appData[category].findIndex(r => r.id === id);
+      if (idx === -1) return;
+
+      if (category === 'diet') {
+        const typeVal = document.getElementById('editDietType').value;
+        const isWater = typeVal.includes('喝水');
+        appData.diet[idx] = {
+          ...appData.diet[idx],
+          dateTime: document.getElementById('editDietDateTime').value,
+          type: typeVal,
+          brand: document.getElementById('editDietBrand').value.trim(),
+          amount: document.getElementById('editDietAmount').value.trim(),
+          status: isWater ? '' : document.getElementById('editDietStatus').value,
+          notes: document.getElementById('editDietNotes').value.trim()
+        };
+        appData.diet.sort((a, b) => b.dateTime.localeCompare(a.dateTime));
+      } else if (category === 'toilet') {
+        appData.toilet[idx] = {
+          ...appData.toilet[idx],
+          dateTime: document.getElementById('editToiletDateTime').value,
+          type: document.getElementById('editToiletType').value,
+          status: document.getElementById('editToiletStatus').value.trim(),
+          notes: document.getElementById('editToiletNotes').value.trim()
+        };
+        appData.toilet.sort((a, b) => b.dateTime.localeCompare(a.dateTime));
+      } else if (category === 'vet') {
+        const newWeight = document.getElementById('editVetWeight').value.trim();
+        appData.vet[idx] = {
+          ...appData.vet[idx],
+          date: document.getElementById('editVetDate').value,
+          weight: newWeight,
+          clinic: document.getElementById('editVetClinic').value.trim(),
+          reason: document.getElementById('editVetReason').value.trim(),
+          advice: document.getElementById('editVetAdvice').value.trim(),
+          nextDate: document.getElementById('editVetNextDate').value
+        };
+        appData.vet.sort((a, b) => b.date.localeCompare(a.date));
+        if (newWeight && idx === 0) {
+          appData.weight = newWeight;
+          localStorage.setItem(STORAGE_KEYS.WEIGHT, newWeight);
+        }
+      } else if (category === 'expense') {
+        appData.expense[idx] = {
+          ...appData.expense[idx],
+          date: document.getElementById('editExpDate').value,
+          category: document.getElementById('editExpCategory').value,
+          item: document.getElementById('editExpItem').value.trim(),
+          amount: Number(document.getElementById('editExpAmount').value) || 0,
+          notes: document.getElementById('editExpNotes').value.trim()
+        };
+        appData.expense.sort((a, b) => b.date.localeCompare(a.date));
+      }
+
+      saveCategoryData(category);
+      closeEditModal();
+      renderAll();
+      showToast('已更新該筆紀錄 ✏️');
+    }
+
+    // ==========================================
+    // 畫面渲染邏輯 (Render Functions)
     // ==========================================
     function renderAll() {
       renderGlobalDewormBanner();
-      updateDashboardDateUI(getDaysDiffFromToday(selectedDashDate));
       renderHeaderAndDashboard();
       renderDietList();
       renderToiletList();
@@ -1513,10 +1694,10 @@
             <div class="w-9 h-9 rounded-2xl bg-ambercat-light flex items-center justify-center text-lg shrink-0">🛡️</div>
             <div class="min-w-0">
               <div class="text-xs font-bold text-charcoal">尚未設定秋秋的定期驅蟲提醒</div>
-              <div class="text-[11px] text-charcoal-light truncate">設定後自動倒數並支援加入手機行事曆</div>
+              <div class="text-[11px] text-charcoal-light truncate">設定後系統將自動倒數並提醒下次點藥日</div>
             </div>
           </div>
-          <button type="button" onclick="switchTab('vet')" class="tap-btn shrink-0 px-3 py-2 rounded-xl bg-terracotta text-white text-xs font-bold shadow-xs">設定驅蟲</button>
+          <button type="button" onclick="switchTab('vet')" class="tap-btn shrink-0 px-3 py-2 rounded-xl bg-terracotta text-white text-xs font-bold shadow-xs">立即設定</button>
         `;
         return;
       }
@@ -1525,7 +1706,8 @@
       const nearest = sorted[0];
       const diffDays = getDaysDiffFromToday(nearest.nextDate);
 
-      let statusText = `距離下次驅蟲還有 ${diffDays} 天`;
+      let statusText = '';
+      let subText = `品牌：${escapeHTML(nearest.brand)} · 預計日：${escapeHTML(nearest.nextDate)}`;
       let cardStyle = 'bg-white border-[#EDE6DC]';
       let badgeStyle = 'bg-sage-light text-sage-dark';
       let icon = '🛡️';
@@ -1545,6 +1727,8 @@
         cardStyle = 'bg-ambercat-light/80 border-ambercat-dark';
         badgeStyle = 'bg-ambercat-dark text-white';
         icon = '🔔';
+      } else {
+        statusText = `距離下次驅蟲還有 ${diffDays} 天`;
       }
 
       banner.className = `rounded-3xl p-4 shadow-sm border transition-all duration-300 ${cardStyle}`;
@@ -1557,7 +1741,7 @@
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeStyle}">驅蟲倒數</span>
                 <span class="text-xs sm:text-sm font-bold text-charcoal">${statusText}</span>
               </div>
-              <div class="text-[11px] text-charcoal-light mt-1 truncate">品牌：${escapeHTML(nearest.brand)} · 預計：${escapeHTML(nearest.nextDate)}</div>
+              <div class="text-[11px] text-charcoal-light mt-1 truncate">${subText}</div>
             </div>
           </div>
           <button type="button" onclick="completeDewormNow('${nearest.id}')" class="tap-btn shrink-0 px-3 py-2.5 rounded-2xl bg-sage hover:bg-sage-dark text-white text-xs font-bold shadow-xs leading-tight text-center">
@@ -1581,57 +1765,72 @@
     function renderHeaderAndDashboard() {
       document.getElementById('headerWeightDisplay').textContent = appData.weight || '--';
 
-      const targetDate = selectedDashDate || getLocalDateString();
-      const currentMonthStr = getLocalDateString().slice(0, 7);
+      const todayStr = getLocalDateString();
+      const targetDate = selectedDashboardDate || todayStr;
+      const currentMonthStr = targetDate.slice(0, 7);
 
-      const dayDiets = appData.diet.filter(d => d.dateTime && d.dateTime.startsWith(targetDate));
-      const waterCount = dayDiets.filter(d => d.type === '喝水').length;
-      const mealCount = dayDiets.length - waterCount;
+      // 統計選定日期的進食次數與喝水次數/ml
+      const targetDiets = appData.diet.filter(d => d.dateTime && d.dateTime.startsWith(targetDate));
+      const waterRecords = targetDiets.filter(d => d.type.includes('喝水'));
+      const waterCount = waterRecords.length;
+      const waterTotalMl = waterRecords.reduce((sum, w) => sum + (parseFloat(w.amount) || 0), 0);
+      const mealCount = targetDiets.length - waterCount;
 
-      const dayToilets = appData.toilet.filter(t => t.dateTime && t.dateTime.startsWith(targetDate));
-      const peeCount = dayToilets.filter(t => t.type === '尿尿').length;
-      const poopCount = dayToilets.filter(t => t.type === '便便').length;
+      // 統計選定日期的尿尿與便便
+      const targetToilets = appData.toilet.filter(t => t.dateTime && t.dateTime.startsWith(targetDate));
+      let peeCount = 0;
+      let poopCount = 0;
+      targetToilets.forEach(t => {
+        if (t.type.includes('尿尿')) peeCount++;
+        if (t.type.includes('便便')) poopCount++;
+      });
 
       const monthExpenseTotal = appData.expense
         .filter(ex => ex.date && ex.date.startsWith(currentMonthStr))
         .reduce((sum, ex) => sum + Number(ex.amount || 0), 0);
 
-      const todayStr = getLocalDateString();
       const upcomingVets = appData.vet
         .filter(v => v.nextDate && v.nextDate >= todayStr)
         .sort((a, b) => a.nextDate.localeCompare(b.nextDate));
 
       document.getElementById('statTodayMeals').textContent = mealCount;
       document.getElementById('statTodayWater').textContent = waterCount;
+      document.getElementById('statTodayWaterMl').textContent = waterTotalMl > 0 ? `喝水 ${waterTotalMl}ml` : '喝水次數';
       document.getElementById('statTodayPee').textContent = peeCount;
       document.getElementById('statTodayPoop').textContent = poopCount;
       document.getElementById('statMonthExpense').textContent = `NT$ ${monthExpenseTotal.toLocaleString()}`;
 
       const reminderEl = document.getElementById('statNextReminder');
-      if (upcomingVets.length > 0) {
-        const next = upcomingVets[0];
-        reminderEl.textContent = `${formatDisplayTime(next.nextDate)} ${next.advice.slice(0, 10)}`;
-      } else {
-        reminderEl.textContent = '尚無排程';
-      }
+      reminderEl.textContent = upcomingVets.length > 0
+        ? `${formatDisplayTime(upcomingVets[0].nextDate)} ${upcomingVets[0].reason}`
+        : '尚無排程';
 
-      // 組合跨類別時間軸 (依實際發生時間由新到舊)
-      const unified = [
-        ...appData.diet.map(item => ({
-          sortKey: item.dateTime,
-          category: 'diet',
-          id: item.id,
-          icon: item.type === '喝水' ? '💧' : '🥣',
-          badgeBg: 'bg-terracotta-light text-terracotta',
-          title: `${item.type}${item.brand ? ` · ${item.brand}` : ''}${item.amount ? ` (${item.amount})` : ''}`,
-          sub: `${item.status}${item.notes ? ` · ${item.notes}` : ''}`,
-          time: formatDisplayTime(item.dateTime)
-        })),
+      // 時間軸：今天模式顯示最近 15 筆；補登過去日期模式只顯示該日明細
+      const isToday = targetDate === todayStr;
+      let unified = [
+        ...appData.diet.map(item => {
+          const isWater = item.type.includes('喝水');
+          const subParts = [];
+          if (!isWater && item.status) subParts.push(item.status);
+          if (item.notes) subParts.push(item.notes);
+          return {
+            sortKey: item.dateTime,
+            dateOnly: (item.dateTime || '').slice(0, 10),
+            category: 'diet',
+            id: item.id,
+            icon: isWater ? '💧' : '🥣',
+            badgeBg: isWater ? 'bg-sky-100 text-sky-700' : 'bg-terracotta-light text-terracotta',
+            title: `${item.type}${item.brand ? ` · ${item.brand}` : ''}${item.amount ? ` (${item.amount}${isWater ? 'ml' : 'g'})` : ''}`,
+            sub: subParts.join(' · ') || (isWater ? '補充水分' : '飲食紀錄'),
+            time: formatDisplayTime(item.dateTime)
+          };
+        }),
         ...appData.toilet.map(item => ({
           sortKey: item.dateTime,
+          dateOnly: (item.dateTime || '').slice(0, 10),
           category: 'toilet',
           id: item.id,
-          icon: item.type === '便便' ? '💩' : '💦',
+          icon: item.type.includes('便便') ? '💩' : '💦',
           badgeBg: 'bg-sage-light text-sage-dark',
           title: `${item.type} · ${item.status}`,
           sub: item.notes || '如廁紀錄',
@@ -1639,93 +1838,103 @@
         })),
         ...appData.vet.map(item => ({
           sortKey: `${item.date}T12:00`,
+          dateOnly: item.date,
           category: 'vet',
           id: item.id,
           icon: '🩺',
           badgeBg: 'bg-charcoal/10 text-charcoal',
-          title: `${item.clinic ? item.clinic + ' · ' : ''}${item.advice}`,
-          sub: `${item.weight ? `體重 ${item.weight}kg · ` : ''}${item.cost ? `花費 NT$${item.cost}` : '就醫健康紀錄'}`,
+          title: `就醫/健康：${item.reason}${item.weight ? ` (${item.weight}kg)` : ''}`,
+          sub: `${item.clinic ? item.clinic + ' · ' : ''}${item.advice || '健康紀錄'}`,
           time: formatDisplayTime(item.date)
         })),
         ...appData.expense.map(item => ({
           sortKey: `${item.date}T10:00`,
+          dateOnly: item.date,
           category: 'expense',
           id: item.id,
           icon: '💰',
           badgeBg: 'bg-ambercat-light text-ambercat-dark',
           title: `[${item.category}] ${item.item}`,
-          sub: `NT$ ${Number(item.amount).toLocaleString()}${item.notes ? ` · ${item.notes}` : ''}`,
+          sub: `花費 NT$ ${Number(item.amount).toLocaleString()}${item.notes ? ` · ${item.notes}` : ''}`,
           time: formatDisplayTime(item.date)
         }))
       ].sort((a, b) => b.sortKey.localeCompare(a.sortKey));
 
+      if (!isToday) {
+        unified = unified.filter(u => u.dateOnly === targetDate);
+      }
+
       const timelineContainer = document.getElementById('dashboardTimeline');
-      document.getElementById('timelineCountText').textContent = `最近 ${Math.min(unified.length, 15)} / 共 ${unified.length} 筆`;
+      document.getElementById('timelineCountText').textContent = isToday
+        ? `最近 ${Math.min(unified.length, 15)} / 共 ${unified.length} 筆`
+        : `該日共 ${unified.length} 筆`;
 
       if (unified.length === 0) {
         timelineContainer.innerHTML = `
-          <div class="text-center py-8 px-4 bg-cream/60 rounded-2xl border border-dashed border-[#DFD7CB]">
-            <div class="text-3xl mb-2">🐱</div>
-            <p class="text-xs font-bold text-charcoal">秋秋的照護本準備好了！</p>
-            <p class="text-[11px] text-charcoal-light mt-1">點上方「一鍵快速記錄」或切換日期補登秋秋前幾天的紀錄吧！</p>
+          <div class="text-center py-7 px-4 bg-cream/60 rounded-2xl border border-dashed border-[#DFD7CB]">
+            <div class="text-2xl mb-1.5">🐱</div>
+            <p class="text-xs font-bold text-charcoal">${isToday ? '今天還沒有秋秋的紀錄喔！' : `${targetDate} 尚無紀錄`}</p>
+            <p class="text-[11px] text-charcoal-light mt-1">點擊上方「一鍵快速記錄」或切換底部選單即可新增！</p>
           </div>
         `;
         return;
       }
 
-      timelineContainer.innerHTML = unified.slice(0, 15).map(item => {
-        const editFn = item.category === 'diet' ? `editDiet('${item.id}')`
-                     : item.category === 'toilet' ? `editToilet('${item.id}')`
-                     : item.category === 'vet' ? `editVet('${item.id}')`
-                     : `editExpense('${item.id}')`;
-        return `
-          <div class="flex items-start justify-between gap-2 p-3 rounded-2xl bg-cream/70 border border-[#EFE9E0]">
-            <div class="flex items-start gap-2.5 min-w-0">
-              <div class="w-8 h-8 rounded-xl ${item.badgeBg} flex items-center justify-center text-sm shrink-0 mt-0.5">${item.icon}</div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-charcoal truncate">${escapeHTML(item.title)}</div>
-                <div class="text-[11px] text-charcoal-light truncate mt-0.5">${escapeHTML(item.sub)}</div>
-              </div>
-            </div>
-            <div class="flex flex-col items-end shrink-0 gap-1">
-              <span class="text-[10px] font-medium text-charcoal-light">${item.time}</span>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="${editFn}" class="text-[10px] font-semibold text-sage-dark hover:underline">編輯</button>
-                <button type="button" onclick="askDelete('${item.category}', '${item.id}')" class="text-[10px] text-charcoal-light/70 hover:text-rose-500">刪除</button>
-              </div>
+      const sliceList = isToday ? unified.slice(0, 15) : unified;
+      timelineContainer.innerHTML = sliceList.map(item => `
+        <div class="flex items-start justify-between gap-2.5 p-3 rounded-2xl bg-cream/70 border border-[#EFE9E0]">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl ${item.badgeBg} flex items-center justify-center text-sm shrink-0 mt-0.5">${item.icon}</div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-charcoal truncate">${escapeHTML(item.title)}</div>
+              <div class="text-[11px] text-charcoal-light truncate mt-0.5">${escapeHTML(item.sub)}</div>
             </div>
           </div>
-        `;
-      }).join('');
+          <div class="flex flex-col items-end shrink-0 gap-1">
+            <span class="text-[10px] font-medium text-charcoal-light">${item.time}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openEditModal('${item.category}', '${item.id}')" class="text-[10px] font-semibold text-sage-dark hover:underline">編輯</button>
+              <button type="button" onclick="askDelete('${item.category}', '${item.id}')" class="text-[10px] text-charcoal-light/70 hover:text-rose-500">刪除</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
     }
 
     function renderDietList() {
-      const filter = document.getElementById('dietFilterType').value;
-      const list = filter === 'ALL' ? appData.diet : appData.diet.filter(d => d.type === filter);
-      const container = document.getElementById('dietHistoryList');
+      const filterType = document.getElementById('dietFilterType').value;
+      const filterDate = document.getElementById('dietFilterDate').value;
 
+      let list = appData.diet;
+      if (filterType !== 'ALL') list = list.filter(d => d.type === filterType);
+      if (filterDate) list = list.filter(d => d.dateTime && d.dateTime.startsWith(filterDate));
+
+      const container = document.getElementById('dietHistoryList');
       if (list.length === 0) {
-        container.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">目前還沒有符合的飲食紀錄喔 🥣</p>`;
+        container.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">目前還沒有符合條件的飲食或喝水紀錄喔 🥣</p>`;
         return;
       }
 
       container.innerHTML = list.map(item => {
-        const isAlert = item.status === '沒吃' || item.status === '嘔吐';
+        const isWater = item.type.includes('喝水');
+        const isAlert = !isWater && item.status && (item.status.includes('沒吃') || item.status.includes('嘔吐'));
+        const unitLabel = isWater ? 'ml' : 'g';
+
         return `
           <div class="p-3 rounded-2xl bg-cream/70 border ${isAlert ? 'border-rose-300 bg-rose-50/50' : 'border-[#EFE9E0]'} flex items-start justify-between gap-2">
             <div class="space-y-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-terracotta-light text-terracotta">${escapeHTML(item.type)}</span>
-                <span class="text-xs font-bold text-charcoal">${escapeHTML(item.brand || '未填寫品牌')}</span>
-                ${item.amount ? `<span class="text-[11px] font-semibold text-charcoal-light">(${escapeHTML(item.amount)} g/ml)</span>` : ''}
+                <span class="text-xs font-bold px-2 py-0.5 rounded-lg ${isWater ? 'bg-sky-100 text-sky-700' : 'bg-terracotta-light text-terracotta'}">${escapeHTML(item.type)}</span>
+                ${item.brand ? `<span class="text-xs font-bold text-charcoal">${escapeHTML(item.brand)}</span>` : ''}
+                ${item.amount ? `<span class="text-xs font-bold ${isWater ? 'text-sky-700' : 'text-charcoal-light'}">${escapeHTML(item.amount)} ${unitLabel}</span>` : ''}
               </div>
-              <div class="text-xs font-medium ${isAlert ? 'text-rose-600 font-bold' : 'text-sage-dark'}">${escapeHTML(item.status)}</div>
+              ${(!isWater && item.status) ? `<div class="text-xs font-medium ${isAlert ? 'text-rose-600 font-bold' : 'text-sage-dark'}">${escapeHTML(item.status)}</div>` : ''}
               ${item.notes ? `<div class="text-[11px] text-charcoal-light">備註：${escapeHTML(item.notes)}</div>` : ''}
             </div>
             <div class="flex flex-col items-end shrink-0 gap-1.5">
               <span class="text-[11px] text-charcoal-light font-medium">${formatDisplayTime(item.dateTime)}</span>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="editDiet('${item.id}')" class="text-[11px] font-semibold text-sage-dark hover:underline">編輯</button>
+                <button type="button" onclick="openEditModal('diet', '${item.id}')" class="text-[11px] font-semibold text-sage-dark hover:underline">編輯</button>
                 <button type="button" onclick="askDelete('diet', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500">刪除</button>
               </div>
             </div>
@@ -1735,22 +1944,26 @@
     }
 
     function renderToiletList() {
-      const filter = document.getElementById('toiletFilterType').value;
-      const list = filter === 'ALL' ? appData.toilet : appData.toilet.filter(t => t.type === filter);
-      const container = document.getElementById('toiletHistoryList');
+      const filterType = document.getElementById('toiletFilterType').value;
+      const filterDate = document.getElementById('toiletFilterDate').value;
 
+      let list = appData.toilet;
+      if (filterType !== 'ALL') list = list.filter(t => t.type.includes(filterType));
+      if (filterDate) list = list.filter(t => t.dateTime && t.dateTime.startsWith(filterDate));
+
+      const container = document.getElementById('toiletHistoryList');
       if (list.length === 0) {
-        container.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">目前還沒有如廁紀錄喔 🚽</p>`;
+        container.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">目前還沒有符合條件的如廁紀錄喔 🚽</p>`;
         return;
       }
 
       container.innerHTML = list.map(item => {
-        const isWarn = ['腹瀉拉稀', '帶血異常', '便祕乾硬', '尿量偏小', '頻繁進出'].includes(item.status);
+        const isWarn = item.status.includes('腹瀉') || item.status.includes('帶血') || item.status.includes('異常') || item.status.includes('便祕') || item.status.includes('偏少') || item.status.includes('頻繁');
         return `
           <div class="p-3 rounded-2xl bg-cream/70 border ${isWarn ? 'border-rose-300 bg-rose-50/50' : 'border-[#EFE9E0]'} flex items-start justify-between gap-2">
             <div class="space-y-1 min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-charcoal">${item.type === '便便' ? '💩 便便' : '💧 尿尿'}</span>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-charcoal">${escapeHTML(item.type)}</span>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg ${isWarn ? 'bg-rose-100 text-rose-700' : 'bg-sage-light text-sage-dark'}">${escapeHTML(item.status)}</span>
               </div>
               ${item.notes ? `<div class="text-[11px] text-charcoal-light">備註：${escapeHTML(item.notes)}</div>` : ''}
@@ -1758,7 +1971,7 @@
             <div class="flex flex-col items-end shrink-0 gap-1.5">
               <span class="text-[11px] text-charcoal-light font-medium">${formatDisplayTime(item.dateTime)}</span>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="editToilet('${item.id}')" class="text-[11px] font-semibold text-sage-dark hover:underline">編輯</button>
+                <button type="button" onclick="openEditModal('toilet', '${item.id}')" class="text-[11px] font-semibold text-sage-dark hover:underline">編輯</button>
                 <button type="button" onclick="askDelete('toilet', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500">刪除</button>
               </div>
             </div>
@@ -1780,8 +1993,8 @@
           const diff = getDaysDiffFromToday(item.nextDate);
           const cycleLabel = item.cycle === 'monthly' ? '每月固定日' : (item.cycle === 'custom' ? `每 ${item.customDays} 天` : `每 ${item.cycle} 天`);
           let statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-sage-light text-sage-dark">還有 ${diff} 天</span>`;
-          if (diff < 0) statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700">逾期 ${Math.abs(diff)} 天</span>`;
-          else if (diff === 0) statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-terracotta text-white">就是今天</span>`;
+          if (diff < 0) statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700">已逾期 ${Math.abs(diff)} 天</span>`;
+          else if (diff === 0) statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-terracotta text-white">今天該點藥囉</span>`;
           else if (diff <= 3) statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-ambercat-light text-ambercat-dark">剩 ${diff} 天</span>`;
 
           return `
@@ -1795,13 +2008,13 @@
                   <div class="text-[11px] text-charcoal-light mt-1">
                     下次提醒：<strong class="text-terracotta">${escapeHTML(item.nextDate)}</strong> · 週期：${cycleLabel}
                   </div>
-                  <div class="text-[11px] text-charcoal-light">上次日期：${escapeHTML(item.lastDate)}</div>
+                  <div class="text-[11px] text-charcoal-light">上次點藥日期：${escapeHTML(item.lastDate)}</div>
                 </div>
                 <button type="button" onclick="askDelete('deworm', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500">刪除</button>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-1">
                 <button type="button" onclick="completeDewormNow('${item.id}')" class="tap-btn py-2 px-3 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-bold">
-                  ✓ 完成本次驅蟲
+                  ✓ 完成本次
                 </button>
                 <button type="button" onclick="downloadDewormICS('${item.id}')" class="tap-btn py-2 px-3 rounded-xl bg-white border border-[#DFD7CB] text-charcoal text-xs font-semibold">
                   📅 加入手機日曆
@@ -1814,7 +2027,7 @@
 
       const container = document.getElementById('vetHistoryList');
       if (appData.vet.length === 0) {
-        container.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">尚無就醫紀錄，希望秋秋永遠健健康康 🩺</p>`;
+        container.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">尚無就醫或驅蟲紀錄，希望秋秋永遠健健康康 🩺</p>`;
         return;
       }
 
@@ -1825,17 +2038,17 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-bold text-charcoal">${escapeHTML(item.date)}</span>
                 ${item.clinic ? `<span class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-[#E5DEC9] text-charcoal-light">${escapeHTML(item.clinic)}</span>` : ''}
-                ${item.weight ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-sage-light text-sage-dark">${escapeHTML(item.weight)} kg</span>` : ''}
-                ${item.cost ? `<span class="text-[11px] font-bold text-terracotta">NT$ ${Number(item.cost).toLocaleString()}</span>` : ''}
+                ${item.weight ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-sage-light text-sage-dark">體重 ${escapeHTML(item.weight)} kg</span>` : ''}
               </div>
+              <div class="text-sm font-bold text-terracotta mt-1">${escapeHTML(item.reason)}</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="editVet('${item.id}')" class="text-[11px] font-semibold text-sage-dark hover:underline">編輯</button>
+              <button type="button" onclick="openEditModal('vet', '${item.id}')" class="text-[11px] font-semibold text-sage-dark hover:underline">編輯</button>
               <button type="button" onclick="askDelete('vet', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500">刪除</button>
             </div>
           </div>
-          <p class="text-xs text-charcoal bg-white/80 p-2.5 rounded-xl border border-[#F0EAE1] leading-relaxed">${escapeHTML(item.advice)}</p>
-          ${item.nextDate ? `<div class="text-[11px] font-bold text-ambercat-dark flex items-center gap-1">⏰ 下次預計回診：${escapeHTML(item.nextDate)}</div>` : ''}
+          ${item.advice ? `<p class="text-xs text-charcoal bg-white/80 p-2.5 rounded-xl border border-[#F0EAE1] leading-relaxed">${escapeHTML(item.advice)}</p>` : ''}
+          ${item.nextDate ? `<div class="text-[11px] font-bold text-ambercat-dark flex items-center gap-1">⏰ 下次預計回診/驅蟲：${escapeHTML(item.nextDate)}</div>` : ''}
         </div>
       `).join('');
     }
@@ -1856,7 +2069,7 @@
       const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
 
       if (sortedCats.length === 0) {
-        chartContainer.innerHTML = `<p class="text-center text-xs text-charcoal-light py-2">該月份尚未有支出紀錄</p>`;
+        chartContainer.innerHTML = `<p class="text-center text-xs text-charcoal-light py-2">本月尚未有支出紀錄</p>`;
       } else {
         chartContainer.innerHTML = sortedCats.map(([cat, amt]) => {
           const pct = total > 0 ? Math.round((amt / total) * 100) : 0;
@@ -1888,14 +2101,14 @@
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-md text-white shrink-0" style="background-color: ${EXPENSE_COLORS[item.category] || '#81B29A'}">${escapeHTML(item.category)}</span>
               <span class="text-xs font-bold text-charcoal truncate">${escapeHTML(item.item)}</span>
             </div>
-            <div class="text-[11px] text-charcoal-light mt-1 truncate">
+            <div class="text-[11px] text-charcoal-light mt-1">
               ${escapeHTML(item.date)}${item.notes ? ` · ${escapeHTML(item.notes)}` : ''}
             </div>
           </div>
           <div class="flex flex-col items-end shrink-0 gap-1">
             <span class="text-sm font-bold text-terracotta">NT$ ${Number(item.amount).toLocaleString()}</span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="editExpense('${item.id}')" class="text-[11px] font-semibold text-sage-dark hover:underline">編輯</button>
+              <button type="button" onclick="openEditModal('expense', '${item.id}')" class="text-[11px] font-semibold text-sage-dark hover:underline">編輯</button>
               <button type="button" onclick="askDelete('expense', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500">刪除</button>
             </div>
           </div>
@@ -1904,7 +2117,7 @@
     }
 
     // ==========================================
-    // 刪除確認、體重修改、CSV 匯出與 JSON 備份
+    // 刪除確認與體重更新視窗
     // ==========================================
     function askDelete(category, id) {
       pendingDelete = { category, id };
@@ -1955,6 +2168,9 @@
       closeWeightModal();
     }
 
+    // ==========================================
+    // CSV 匯出 (UTF-8 BOM 防亂碼，喝水進食狀況留白) 與 JSON 備份
+    // ==========================================
     function openBackupModal() {
       const modal = document.getElementById('backupModal');
       modal.classList.remove('hidden');
@@ -1969,7 +2185,8 @@
 
     function escapeCSVCell(val) {
       if (val === null || val === undefined) return '""';
-      return `"${String(val).replace(/"/g, '""')}"`;
+      const str = String(val).replace(/"/g, '""');
+      return `"${str}"`;
     }
 
     function downloadCSVFile(csvRows, filename) {
@@ -1988,27 +2205,32 @@
     function exportAllCSV() {
       const today = getLocalDateString();
       const rows = [
-        ['紀錄類別', '日期時間', '主項目/分類', '詳細內容/品牌', '狀態/數量/金額', '醫院/體重/備註']
+        ['紀錄類別', '日期時間', '主項目/分類', '詳細內容/品牌', '進食狀況/數量/金額', '醫院/體重/備註']
       ];
 
       appData.diet.forEach(d => {
-        rows.push(['飲食紀錄', d.dateTime.replace('T', ' '), d.type, d.brand || '-', `${d.status}${d.amount ? ` (${d.amount}g/ml)` : ''}`, d.notes || '']);
+        const isWater = d.type.includes('喝水');
+        const unit = isWater ? 'ml' : 'g';
+        const statusAndAmt = isWater
+          ? (d.amount ? `${d.amount}${unit}` : '')
+          : `${d.status || ''}${d.amount ? ` (${d.amount}${unit})` : ''}`;
+        rows.push(['飲食與喝水', d.dateTime.replace('T', ' '), d.type, d.brand || '-', statusAndAmt, d.notes || '']);
       });
       appData.toilet.forEach(t => {
         rows.push(['如廁紀錄', t.dateTime.replace('T', ' '), t.type, t.status, '-', t.notes || '']);
       });
       appData.vet.forEach(v => {
-        rows.push(['就醫健康', v.date, v.clinic || '就醫紀錄', v.advice, v.weight ? `體重 ${v.weight} kg` : '-', `${v.cost ? `花費 NT$${v.cost} ` : ''}${v.nextDate ? `(下次提醒: ${v.nextDate})` : ''}`]);
+        rows.push(['就醫健康', v.date, v.reason, v.clinic || '-', v.weight ? `體重 ${v.weight} kg` : '-', `${v.advice || ''}${v.nextDate ? ` (下次提醒: ${v.nextDate})` : ''}`]);
       });
       appData.deworm.forEach(dw => {
-        rows.push(['驅蟲排程', dw.nextDate, dw.brand, `上次日期: ${dw.lastDate}`, `間隔: ${dw.cycle === 'monthly' ? '每月固定日' : dw.cycle + '天'}`, '定期驅蟲提醒']);
+        rows.push(['驅蟲提醒排程', dw.nextDate, dw.brand, `上次日期: ${dw.lastDate}`, `週期: ${dw.cycle === 'monthly' ? '每月固定日' : dw.cycle + '天'}`, '定期驅蟲提醒']);
       });
       appData.expense.forEach(e => {
         rows.push(['花費記帳', e.date, e.category, e.item, `NT$ ${e.amount}`, e.notes || '']);
       });
 
       downloadCSVFile(rows, `秋秋照護與花費總表_${today}.csv`);
-      showToast('已匯出全部整合總表 CSV 📊');
+      showToast('已匯出秋秋全部整合 CSV 總表 📊');
     }
 
     function exportSingleCSV(category) {
@@ -2017,18 +2239,21 @@
       let filename = '';
 
       if (category === 'diet') {
-        filename = `秋秋飲食紀錄_${today}.csv`;
-        rows.push(['日期時間', '食物類型', '品牌口味', '克數(g/ml)', '進食狀況', '備註']);
-        appData.diet.forEach(d => rows.push([d.dateTime.replace('T', ' '), d.type, d.brand, d.amount, d.status, d.notes]));
+        filename = `秋秋飲食與喝水紀錄_${today}.csv`;
+        rows.push(['日期時間', '類型', '品牌口味/方式', '份量(g/ml)', '進食狀況', '備註']);
+        appData.diet.forEach(d => {
+          const isWater = d.type.includes('喝水');
+          rows.push([d.dateTime.replace('T', ' '), d.type, d.brand, d.amount, isWater ? '' : (d.status || ''), d.notes]);
+        });
       } else if (category === 'toilet') {
         filename = `秋秋如廁紀錄_${today}.csv`;
-        rows.push(['日期時間', '類型', '狀態分級', '備註']);
+        rows.push(['日期時間', '項目', '狀態觀察', '備註']);
         appData.toilet.forEach(t => rows.push([t.dateTime.replace('T', ' '), t.type, t.status, t.notes]));
       } else if (category === 'vet') {
-        filename = `秋秋就醫與驅蟲_${today}.csv`;
-        rows.push(['類別', '日期', '醫院/驅蟲品牌', '體重(kg)/間隔', '症狀醫囑/下次驅蟲日', '花費/備註']);
+        filename = `秋秋就醫與驅蟲紀錄_${today}.csv`;
+        rows.push(['類別', '日期', '醫院/驅蟲品牌', '體重(kg)/週期', '原因/下次驅蟲日', '醫囑與備註']);
         appData.deworm.forEach(dw => rows.push(['定期驅蟲排程', dw.lastDate, dw.brand, dw.cycle === 'monthly' ? '每月固定日' : `${dw.cycle}天`, `下次提醒: ${dw.nextDate}`, '']));
-        appData.vet.forEach(v => rows.push(['就醫紀錄', v.date, v.clinic, v.weight, v.advice, `${v.cost ? `NT$${v.cost} ` : ''}${v.nextDate ? `下次提醒:${v.nextDate}` : ''}`]));
+        appData.vet.forEach(v => rows.push(['就醫健康紀錄', v.date, v.clinic, v.weight, v.reason, `${v.advice || ''}${v.nextDate ? ` (下次提醒: ${v.nextDate})` : ''}`]));
       } else if (category === 'expense') {
         filename = `秋秋花費明細_${today}.csv`;
         rows.push(['消費日期', '分類', '品項名稱', '金額(NT$)', '備註']);
@@ -2055,7 +2280,7 @@
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      showToast('已下載 JSON 完整備份檔 💾');
+      showToast('已下載秋秋 JSON 完整備份檔 💾');
     }
 
     function importJSONBackup(event) {
@@ -2086,7 +2311,7 @@
             closeBackupModal();
             showToast('成功還原秋秋的所有紀錄！🎉');
           } else {
-            showToast('檔案格式不符，請選擇正確的 JSON 備份檔');
+            showToast('檔案格式不符，請選擇正確的備份檔');
           }
         } catch (err) {
           showToast('讀取備份檔失敗，請確認檔案是否完整');
