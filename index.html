@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>秋秋的日常照護與記帳本</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            card: '#FFFFFF',
+            terracotta: {
+              DEFAULT: '#E07A5F',
+              light: '#FDF0EC',
+              dark: '#C86246'
+            },
+            charcoal: {
+              DEFAULT: '#3D405B',
+              light: '#6D7194'
+            },
+            sage: {
+              DEFAULT: '#81B29A',
+              light: '#EEF6F2',
+              dark: '#5E9178'
+            },
+            ambercat: {
+              DEFAULT: '#F2CC8F',
+              light: '#FEF8EC',
+              dark: '#D4A359'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 基礎設定與三花貓暖色系細節 */
+    body {
+      background-color: #FAF7F2;
+      color: #3D405B;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 92px; /* 預留底部導覽列空間 */
+    }
+
+    /* 隱藏捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 按鈕點擊微縮動畫 */
+    .tap-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tap-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* 分頁切換淡入動畫 */
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 底部安全區域適配 (iOS Safari) */
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    /* 自訂輸入框聚焦樣式 */
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #E07A5F;
+      box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.18);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta/20">
+
+  <!-- 頂部固定標頭 (Header) -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-[#EDE6DC] px-4 py-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- 三花貓秋秋 SVG 頭像 -->
+        <div class="w-11 h-11 rounded-2xl bg-ambercat-light border-2 border-ambercat flex items-center justify-center shadow-sm shrink-0 relative overflow-hidden">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 耳朵 -->
+            <path d="M14 26L10 8L26 18Z" fill="#3D405B"/>
+            <path d="M50 26L54 8L38 18Z" fill="#E07A5F"/>
+            <!-- 臉型 -->
+            <ellipse cx="32" cy="36" rx="22" ry="19" fill="#FFFDF9"/>
+            <!-- 三花色塊 -->
+            <path d="M13 28C15 20 23 17 28 19C26 26 20 31 13 28Z" fill="#3D405B"/>
+            <path d="M51 28C49 20 41 17 36 19C38 26 44 31 51 28Z" fill="#E07A5F"/>
+            <!-- 眼睛 -->
+            <circle cx="24" cy="35" r="2.6" fill="#3D405B"/>
+            <circle cx="40" cy="35" r="2.6" fill="#3D405B"/>
+            <circle cx="24.8" cy="34.2" r="0.8" fill="#FFFFFF"/>
+            <circle cx="40.8" cy="34.2" r="0.8" fill="#FFFFFF"/>
+            <!-- 鼻子與嘴巴 -->
+            <path d="M30 40.5H34L32 42.5L30 40.5Z" fill="#E07A5F"/>
+            <path d="M28 44.5C29.5 46 31 45.5 32 43.5C33 45.5 34.5 46 36 44.5" stroke="#3D405B" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- 腮紅 -->
+            <ellipse cx="18" cy="40" rx="3" ry="1.8" fill="#F2CC8F" opacity="0.75"/>
+            <ellipse cx="46" cy="40" rx="3" ry="1.8" fill="#F2CC8F" opacity="0.75"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-charcoal">秋秋的照護日記</h1>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-terracotta-light text-terracotta border border-terracotta/20">三花虎斑</span>
+          </div>
+          <p class="text-xs text-charcoal-light mt-0.5 flex items-center gap-2">
+            <span id="headerDateText">載入日期中...</span>
+            <span>•</span>
+            <button onclick="openWeightModal()" class="inline-flex items-center gap-1 font-medium text-sage-dark hover:underline">
+              <span>目前體重: <strong id="headerWeightDisplay">--</strong> kg</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+            </button>
+          </p>
+        </div>
+      </div>
+
+      <!-- 匯出與備份按鈕 -->
+      <button onclick="openBackupModal()" class="tap-btn flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E6DFD5] text-xs font-semibold text-charcoal shadow-sm hover:bg-ambercat-light/50">
+        <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        <span>匯出/備份</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- 頂部全域驅蟲倒數提醒卡片 (自動依剩餘天數變色高亮) -->
+    <div id="globalDewormBanner" class="rounded-3xl p-4 shadow-sm border transition-all duration-300 bg-white border-[#EDE6DC]">
+      <!-- 由 JS 動態渲染驅蟲倒數狀態與一鍵完成按鈕 -->
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 分頁 1: 總覽 (Dashboard)                   -->
+    <!-- ========================================== -->
+    <section id="tab-dashboard" class="tab-pane active space-y-5">
+      
+      <!-- 今日快報卡片組 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-charcoal flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            秋秋今日快報
+          </h2>
+          <span id="todayStatusBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-sage-light text-sage-dark font-medium">今日元氣滿滿</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div onclick="switchTab('diet')" class="tap-btn cursor-pointer bg-terracotta-light/70 rounded-2xl p-2.5 border border-terracotta/15">
+            <div class="text-lg">🥣</div>
+            <div id="statTodayMeals" class="text-xl font-bold text-charcoal mt-0.5">0</div>
+            <div class="text-[11px] text-charcoal-light font-medium">進食次數</div>
+          </div>
+          <div onclick="switchTab('diet')" class="tap-btn cursor-pointer bg-sky-50 rounded-2xl p-2.5 border border-sky-200/60">
+            <div class="text-lg">💧</div>
+            <div id="statTodayWater" class="text-xl font-bold text-charcoal mt-0.5">0</div>
+            <div class="text-[11px] text-charcoal-light font-medium">喝水/湯</div>
+          </div>
+          <div onclick="switchTab('toilet')" class="tap-btn cursor-pointer bg-ambercat-light/80 rounded-2xl p-2.5 border border-ambercat/40">
+            <div class="text-lg">💦</div>
+            <div id="statTodayPee" class="text-xl font-bold text-charcoal mt-0.5">0</div>
+            <div class="text-[11px] text-charcoal-light font-medium">尿尿次數</div>
+          </div>
+          <div onclick="switchTab('toilet')" class="tap-btn cursor-pointer bg-sage-light/80 rounded-2xl p-2.5 border border-sage/30">
+            <div class="text-lg">💩</div>
+            <div id="statTodayPoop" class="text-xl font-bold text-charcoal mt-0.5">0</div>
+            <div class="text-[11px] text-charcoal-light font-medium">便便次數</div>
+          </div>
+        </div>
+
+        <!-- 本月花費 & 下次提醒橫幅 -->
+        <div class="mt-3 pt-3 border-t border-[#F2ECE4] grid grid-cols-2 gap-2.5">
+          <div onclick="switchTab('expense')" class="tap-btn cursor-pointer flex items-center justify-between bg-cream rounded-2xl px-3 py-2.5">
+            <div>
+              <div class="text-[11px] text-charcoal-light">本月累計花費</div>
+              <div id="statMonthExpense" class="text-sm font-bold text-terracotta mt-0.5">NT$ 0</div>
+            </div>
+            <span class="text-base">💰</span>
+          </div>
+          <div onclick="switchTab('vet')" class="tap-btn cursor-pointer flex items-center justify-between bg-cream rounded-2xl px-3 py-2.5">
+            <div class="overflow-hidden">
+              <div class="text-[11px] text-charcoal-light">下次疫苗/回診</div>
+              <div id="statNextReminder" class="text-xs font-bold text-charcoal truncate mt-0.5">尚無排程</div>
+            </div>
+            <span class="text-base shrink-0">🩺</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 即將到來的驅蟲／疫苗提醒列表 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-charcoal flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            即將到來的驅蟲與健康提醒
+          </h2>
+          <button onclick="switchTab('vet')" class="text-xs font-semibold text-terracotta hover:underline">+ 設定驅蟲</button>
+        </div>
+        <div id="dashboardRemindersList" class="space-y-2.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </div>
+
+      <!-- 一鍵快速記錄區 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <h2 class="text-sm font-bold text-charcoal mb-3 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-ambercat-dark"></span>
+          一鍵快速記錄（現在時間）
+        </h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="quickLog('diet', '乾飼料', '全部吃光 😋')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-terracotta-light/60 hover:bg-terracotta-light border border-terracotta/20 text-left">
+            <span class="text-xl"> kibbles </span>
+            <div class="text-xl">🥣</div>
+            <div>
+              <div class="text-xs font-bold text-charcoal">吃飼料＋吃光</div>
+              <div class="text-[10px] text-charcoal-light">快速登記一餐</div>
+            </div>
+          </button>
+          <button onclick="quickLog('diet', '喝水/肉泥湯', '全部吃光 😋')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50 hover:bg-sky-100/70 border border-sky-200/70 text-left">
+            <div class="text-xl">🚰</div>
+            <div>
+              <div class="text-xs font-bold text-charcoal">秋秋有喝水</div>
+              <div class="text-[10px] text-charcoal-light">記錄補水一次</div>
+            </div>
+          </button>
+          <button onclick="quickLog('toilet', '尿尿 💧', '正常尿塊')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-ambercat-light/70 hover:bg-ambercat-light border border-ambercat/50 text-left">
+            <div class="text-xl">💧</div>
+            <div>
+              <div class="text-xs font-bold text-charcoal">正常尿尿</div>
+              <div class="text-[10px] text-charcoal-light">正常大小尿塊</div>
+            </div>
+          </button>
+          <button onclick="quickLog('toilet', '便便 💩', '完美成型 (健康)')" class="tap-btn flex items-center gap-2.5 p-3 rounded-2xl bg-sage-light/70 hover:bg-sage-light border border-sage/30 text-left">
+            <div class="text-xl">💩</div>
+            <div>
+              <div class="text-xs font-bold text-charcoal">健康便便</div>
+              <div class="text-[10px] text-charcoal-light">完美成型便便</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 最近動態時間軸 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-charcoal flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            秋秋最近動態時間軸
+          </h2>
+          <span id="timelineCountText" class="text-xs text-charcoal-light">共 0 筆</span>
+        </div>
+        <div id="dashboardTimeline" class="space-y-2.5">
+          <!-- 動態由 JS 渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 分頁 2: 飲食紀錄 (Diet)                    -->
+    <!-- ========================================== -->
+    <section id="tab-diet" class="tab-pane space-y-5">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <h2 class="text-base font-bold text-charcoal mb-3 flex items-center gap-2">
+          <span>🥣</span> 新增飲食 / 喝水紀錄
+        </h2>
+
+        <form id="dietForm" onsubmit="handleDietSubmit(event)" class="space-y-4">
+          <!-- 食物類型快選 -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-2">食物 / 飲水類型</label>
+            <div id="dietTypeChips" class="flex flex-wrap gap-2">
+              <button type="button" data-val="乾飼料" class="chip-btn active px-3.5 py-2 rounded-xl text-xs font-semibold border transition">🥣 乾飼料</button>
+              <button type="button" data-val="主食罐" class="chip-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition">🥫 主食罐</button>
+              <button type="button" data-val="副食罐" class="chip-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition">🐟 副食罐</button>
+              <button type="button" data-val="凍乾/零食" class="chip-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition">🍤 凍乾/零食</button>
+              <button type="button" data-val="喝水/肉泥湯" class="chip-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition">💧 喝水/肉泥湯</button>
+            </div>
+            <input type="hidden" id="dietType" value="乾飼料" />
+          </div>
+
+          <!-- 品牌口味 & 份量 -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="col-span-2">
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">品牌 / 口味名稱</label>
+              <input type="text" id="dietBrand" placeholder="例：法米納雞肉石榴 / 汪喵主食罐" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">份量 (g/ml)</label>
+              <input type="number" id="dietAmount" step="any" placeholder="例：40" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+          </div>
+
+          <!-- 進食狀況快選 -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-2">秋秋進食狀況</label>
+            <div id="dietStatusChips" class="flex flex-wrap gap-2">
+              <button type="button" data-val="全部吃光 😋" class="chip-btn active px-3 py-2 rounded-xl text-xs font-semibold border transition">全部吃光 😋</button>
+              <button type="button" data-val="吃了一半 😐" class="chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition">吃了一半 😐</button>
+              <button type="button" data-val="吃一點點 🤏" class="chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition">吃一點點 🤏</button>
+              <button type="button" data-val="完全沒吃 😟" class="chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition">完全沒吃 😟</button>
+              <button type="button" data-val="嘔吐/吐毛 🤮" class="chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition">嘔吐/吐毛 🤮</button>
+            </div>
+            <input type="hidden" id="dietStatus" value="全部吃光 😋" />
+          </div>
+
+          <!-- 時間與備註 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">時間</label>
+              <input type="datetime-local" id="dietDateTime" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">備註 (選填)</label>
+              <input type="text" id="dietNotes" placeholder="例：有加益生菌、騙水30ml" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+          </div>
+
+          <button type="submit" class="tap-btn w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm shadow-sm">
+            儲存秋秋的飲食紀錄
+          </button>
+        </form>
+      </div>
+
+      <!-- 飲食歷史紀錄列表 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-charcoal">飲食歷史紀錄</h3>
+          <select id="dietFilterType" onchange="renderDietList()" class="text-xs px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-charcoal font-medium">
+            <option value="ALL">全部類型</option>
+            <option value="乾飼料">乾飼料</option>
+            <option value="主食罐">主食罐</option>
+            <option value="副食罐">副食罐</option>
+            <option value="凍乾/零食">凍乾/零食</option>
+            <option value="喝水/肉泥湯">喝水/肉泥湯</option>
+          </select>
+        </div>
+        <div id="dietHistoryList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 分頁 3: 廁所紀錄 (Toilet)                  -->
+    <!-- ========================================== -->
+    <section id="tab-toilet" class="tab-pane space-y-5">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <h2 class="text-base font-bold text-charcoal mb-3 flex items-center gap-2">
+          <span>🚽</span> 新增上廁所紀錄
+        </h2>
+
+        <form id="toiletForm" onsubmit="handleToiletSubmit(event)" class="space-y-4">
+          <!-- 排泄類型 -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-2">如廁項目</label>
+            <div id="toiletTypeChips" class="grid grid-cols-3 gap-2">
+              <button type="button" data-val="尿尿 💧" onclick="updateToiletStatusOptions('尿尿 💧')" class="chip-btn active py-3 rounded-2xl text-xs font-bold border transition text-center">💧 尿尿</button>
+              <button type="button" data-val="便便 💩" onclick="updateToiletStatusOptions('便便 💩')" class="chip-btn py-3 rounded-2xl text-xs font-bold border transition text-center">💩 便便</button>
+              <button type="button" data-val="尿尿+便便 💧💩" onclick="updateToiletStatusOptions('尿尿+便便 💧💩')" class="chip-btn py-3 rounded-2xl text-xs font-bold border transition text-center">💧💩 一起</button>
+            </div>
+            <input type="hidden" id="toiletType" value="尿尿 💧" />
+          </div>
+
+          <!-- 狀態分級 (動態依據尿尿/便便切換) -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-2">狀態與形狀觀察</label>
+            <div id="toiletStatusChips" class="flex flex-wrap gap-2">
+              <!-- 由 JS 動態填入對應狀態選項 -->
+            </div>
+            <input type="hidden" id="toiletStatus" value="正常尿塊" />
+          </div>
+
+          <!-- 時間與備註 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">時間</label>
+              <input type="datetime-local" id="toiletDateTime" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">備註 (選填)</label>
+              <input type="text" id="toiletNotes" placeholder="例：顏色正常、有埋砂" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+          </div>
+
+          <button type="submit" class="tap-btn w-full py-3.5 rounded-2xl bg-sage hover:bg-sage-dark text-white font-bold text-sm shadow-sm">
+            儲存秋秋的如廁紀錄
+          </button>
+        </form>
+      </div>
+
+      <!-- 廁所歷史紀錄列表 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-charcoal">如廁歷史紀錄</h3>
+          <select id="toiletFilterType" onchange="renderToiletList()" class="text-xs px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-charcoal font-medium">
+            <option value="ALL">全部紀錄</option>
+            <option value="尿尿">只看尿尿</option>
+            <option value="便便">只看便便</option>
+          </select>
+        </div>
+        <div id="toiletHistoryList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 分頁 4: 就醫與驅蟲提醒 (Vet & Deworming)   -->
+    <!-- ========================================== -->
+    <section id="tab-vet" class="tab-pane space-y-5">
+      
+      <!-- 獨立驅蟲提醒管理區 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC] space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-charcoal flex items-center gap-2">
+            <span>🛡️</span> 秋秋驅蟲提醒設定
+          </h2>
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ambercat-light text-ambercat-dark">定期防護</span>
+        </div>
+
+        <!-- 目前已設定的驅蟲排程卡片區 -->
+        <div id="dewormActiveList" class="space-y-2.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 新增/更新驅蟲排程表單 -->
+        <form id="dewormForm" onsubmit="handleDewormSubmit(event)" class="pt-3 border-t border-[#F2ECE4] space-y-3.5">
+          <div class="text-xs font-bold text-charcoal">＋ 新增 / 設定定期驅蟲排程</div>
+          
+          <!-- 常見驅蟲藥品牌快選 -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1.5">驅蟲藥品牌 (點擊快選或自行輸入)</label>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <button type="button" onclick="selectDewormBrand('全能貓 S')" class="tap-btn px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-xs font-medium text-charcoal hover:border-terracotta">全能貓 S</button>
+              <button type="button" onclick="selectDewormBrand('寵愛 Plus')" class="tap-btn px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-xs font-medium text-charcoal hover:border-terracotta">寵愛 Plus</button>
+              <button type="button" onclick="selectDewormBrand('心疥爽')" class="tap-btn px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-xs font-medium text-charcoal hover:border-terracotta">心疥爽</button>
+              <button type="button" onclick="selectDewormBrand('一錠除 (外用)')" class="tap-btn px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-xs font-medium text-charcoal hover:border-terracotta">一錠除 (90天)</button>
+              <button type="button" onclick="selectDewormBrand('拜耳體內驅蟲')" class="tap-btn px-2.5 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-xs font-medium text-charcoal hover:border-terracotta">拜耳體內</button>
+            </div>
+            <input type="text" id="dewormBrand" required placeholder="請輸入或點選驅蟲藥名稱" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+
+          <!-- 本次驅蟲日期 & 週期 -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">本次點藥/投藥日期</label>
+              <input type="date" id="dewormLastDate" required onchange="previewNextDewormDate()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">提醒週期</label>
+              <select id="dewormCycle" onchange="handleDewormCycleChange()" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm font-medium text-charcoal">
+                <option value="30">每 30 天 (預設)</option>
+                <option value="monthly">每月固定同一日</option>
+                <option value="90">每 90 天 (長效型)</option>
+                <option value="custom">自訂天數...</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 自訂天數輸入框 (預設隱藏) -->
+          <div id="dewormCustomDaysWrap" class="hidden">
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">自訂間隔天數</label>
+            <input type="number" id="dewormCustomDays" min="1" max="365" value="30" oninput="previewNextDewormDate()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+
+          <!-- 自動推算下次日期預覽 -->
+          <div class="bg-sage-light/70 border border-sage/30 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-xs font-medium text-sage-dark">系統自動推算下次驅蟲日：</span>
+            <span id="dewormNextPreview" class="text-sm font-bold text-charcoal">--</span>
+          </div>
+
+          <button type="submit" class="tap-btn w-full py-3 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm shadow-sm">
+            儲存驅蟲提醒排程
+          </button>
+        </form>
+      </div>
+
+      <!-- 就醫紀錄區 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <h2 class="text-base font-bold text-charcoal mb-3 flex items-center gap-2">
+          <span>🩺</span> 新增就醫 / 健檢紀錄
+        </h2>
+
+        <form id="vetForm" onsubmit="handleVetSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">看診/紀錄日期</label>
+              <input type="date" id="vetDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">秋秋體重 (kg)</label>
+              <input type="number" id="vetWeight" step="0.01" placeholder="例：3.65" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">動物醫院 / 地點</label>
+              <input type="text" id="vetClinic" placeholder="例：暖心動物醫院" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">就醫原因 / 項目</label>
+              <input type="text" id="vetReason" required placeholder="例：三合一疫苗、血檢、軟便檢查" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">診斷結果 / 醫囑與用藥</label>
+            <textarea id="vetAdvice" rows="2" placeholder="例：醫生說牙齦健康，開了三天腸胃益生菌早晚各半顆" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-1">下次預計回診 / 疫苗日期 (選填)</label>
+            <input type="date" id="vetNextDate" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+          </div>
+
+          <button type="submit" class="tap-btn w-full py-3.5 rounded-2xl bg-charcoal hover:bg-charcoal/90 text-white font-bold text-sm shadow-sm">
+            儲存秋秋的就醫紀錄
+          </button>
+        </form>
+      </div>
+
+      <!-- 就醫歷史卡片列表 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <h3 class="text-sm font-bold text-charcoal mb-3">就醫與體重成長紀錄</h3>
+        <div id="vetHistoryList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 分頁 5: 花費記帳 (Expenses)                -->
+    <!-- ========================================== -->
+    <section id="tab-expense" class="tab-pane space-y-5">
+      
+      <!-- 月份花費總覽與比例圖表 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-charcoal flex items-center gap-1.5">
+            <span>📊</span> 月度花費統計
+          </h2>
+          <input type="month" id="expenseMonthFilter" onchange="renderExpenseStatsAndList()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-cream border border-[#E5DEC9] text-charcoal" />
+        </div>
+
+        <div class="bg-cream rounded-2xl p-3.5 flex items-baseline justify-between mb-3">
+          <span class="text-xs font-medium text-charcoal-light">該月總支出</span>
+          <span id="expenseMonthlyTotal" class="text-2xl font-bold text-terracotta">NT$ 0</span>
+        </div>
+
+        <!-- 分類長條比例圖 -->
+        <div id="expenseCategoryChart" class="space-y-2.5">
+          <!-- 由 JS 動態生成 -->
+        </div>
+      </div>
+
+      <!-- 新增花費表單 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <h2 class="text-base font-bold text-charcoal mb-3 flex items-center gap-2">
+          <span>💰</span> 記一筆秋秋花費
+        </h2>
+
+        <form id="expenseForm" onsubmit="handleExpenseSubmit(event)" class="space-y-4">
+          <!-- 花費分類快選 -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal-light mb-2">花費分類</label>
+            <div id="expenseCategoryChips" class="flex flex-wrap gap-2">
+              <button type="button" data-val="主食糧食" class="chip-btn active px-3 py-2 rounded-xl text-xs font-semibold border transition">🥣 主食糧食</button>
+              <button type="button" data-val="貓砂耗材" class="chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition">🪣 貓砂耗材</button>
+              <button type="button" data-val="醫療驅蟲" class="chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition">🏥 醫療驅蟲</button>
+              <button type="button" data-val="零食保健" class="chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition">🐟 零食保健</button>
+              <button type="button" data-val="玩具日用品" class="chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition">🧶 玩具日用品</button>
+              <button type="button" data-val="美容保險" class="chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition">🛡️ 美容保險</button>
+            </div>
+            <input type="hidden" id="expenseCategory" value="主食糧食" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="col-span-2">
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">品項名稱</label>
+              <input type="text" id="expenseItem" required placeholder="例：豆腐砂 6 入、主食罐一箱" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">金額 (NT$)</label>
+              <input type="number" id="expenseAmount" required min="0" step="1" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm font-bold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">消費日期</label>
+              <input type="date" id="expenseDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal-light mb-1">備註 (選填)</label>
+              <input type="text" id="expenseNotes" placeholder="例：蝦皮特價購入" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-sm" />
+            </div>
+          </div>
+
+          <button type="submit" class="tap-btn w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm shadow-sm">
+            儲存這筆花費
+          </button>
+        </form>
+      </div>
+
+      <!-- 該月花費明細列表 -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-[#EDE6DC]">
+        <h3 class="text-sm font-bold text-charcoal mb-3">當月花費明細</h3>
+        <div id="expenseHistoryList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部固定導覽列 (Sticky Bottom Navigation) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EDE6DC] safe-bottom shadow-[0_-4px_20px_rgba(61,64,91,0.05)]">
+    <div class="max-w-xl mx-auto grid grid-cols-5 px-1 pt-1.5 pb-1">
+      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn active flex flex-col items-center justify-center py-1 rounded-xl text-terracotta">
+        <span class="text-xl leading-none">🏠</span>
+        <span class="text-[11px] font-bold mt-1">總覽</span>
+      </button>
+      <button onclick="switchTab('diet')" id="nav-diet" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-charcoal-light">
+        <span class="text-xl leading-none">🥣</span>
+        <span class="text-[11px] font-medium mt-1">飲食</span>
+      </button>
+      <button onclick="switchTab('toilet')" id="nav-toilet" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-charcoal-light">
+        <span class="text-xl leading-none">🚽</span>
+        <span class="text-[11px] font-medium mt-1">廁所</span>
+      </button>
+      <button onclick="switchTab('vet')" id="nav-vet" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-charcoal-light">
+        <span class="text-xl leading-none">🩺</span>
+        <span class="text-[11px] font-medium mt-1">就醫驅蟲</span>
+      </button>
+      <button onclick="switchTab('expense')" id="nav-expense" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-charcoal-light">
+        <span class="text-xl leading-none">💰</span>
+        <span class="text-[11px] font-medium mt-1">花費</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- 彈窗 1: 匯出 CSV 與資料備份 Modal          -->
+  <!-- ========================================== -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-charcoal/50 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-xl space-y-4 animate-[fadeIn_0.2s_ease-out]">
+      <div class="flex items-center justify-between border-b border-[#F2ECE4] pb-3">
+        <h3 class="text-base font-bold text-charcoal">📤 秋秋資料匯出與備份</h3>
+        <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-charcoal-light hover:text-charcoal">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="bg-sage-light/60 border border-sage/30 rounded-2xl p-3.5">
+          <h4 class="text-xs font-bold text-sage-dark mb-1">匯出 CSV 試算表 (支援 Excel / Google 試算表)</h4>
+          <p class="text-[11px] text-charcoal-light mb-3">已內建 UTF-8 BOM 編碼，手機或電腦打開繁體中文皆不會亂碼，方便帶去給獸醫看或月底結算。</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportAllCSV()" class="tap-btn col-span-2 py-2.5 px-3 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-bold shadow-xs">
+              📊 一鍵匯出「全部整合總表 CSV」
+            </button>
+            <button onclick="exportSingleCSV('diet')" class="tap-btn py-2 px-2.5 rounded-xl bg-white border border-sage/40 text-charcoal text-xs font-semibold">🥣 僅匯出飲食</button>
+            <button onclick="exportSingleCSV('toilet')" class="tap-btn py-2 px-2.5 rounded-xl bg-white border border-sage/40 text-charcoal text-xs font-semibold">🚽 僅匯出廁所</button>
+            <button onclick="exportSingleCSV('vet')" class="tap-btn py-2 px-2.5 rounded-xl bg-white border border-sage/40 text-charcoal text-xs font-semibold">🩺 就醫與驅蟲</button>
+            <button onclick="exportSingleCSV('expense')" class="tap-btn py-2 px-2.5 rounded-xl bg-white border border-sage/40 text-charcoal text-xs font-semibold">💰 僅匯出花費</button>
+          </div>
+        </div>
+
+        <div class="bg-cream border border-[#E5DEC9] rounded-2xl p-3.5">
+          <h4 class="text-xs font-bold text-charcoal mb-1">完整備份與跨裝置轉移 (JSON)</h4>
+          <p class="text-[11px] text-charcoal-light mb-2.5">換新手機時，可先下載完整備份檔，再於新手機匯入還原。</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportJSONBackup()" class="tap-btn py-2.5 px-3 rounded-xl bg-charcoal text-white text-xs font-bold">
+              💾 下載 JSON 備份
+            </button>
+            <label class="tap-btn cursor-pointer py-2.5 px-3 rounded-xl bg-white border border-charcoal/30 text-charcoal text-xs font-bold text-center">
+              📂 匯入還原備份
+              <input type="file" id="jsonImportInput" accept=".json" onchange="importJSONBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 彈窗 2: 快速更新秋秋體重 Modal             -->
+  <!-- ========================================== -->
+  <div id="weightModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-charcoal">⚖️ 更新秋秋體重</h3>
+        <button onclick="closeWeightModal()" class="w-7 h-7 rounded-full bg-cream flex items-center justify-center text-charcoal-light">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-charcoal-light mb-1">目前體重 (公斤 kg)</label>
+        <input type="number" id="quickWeightInput" step="0.01" placeholder="例：3.85" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-[#E5DEC9] text-base font-bold text-center" />
+      </div>
+      <button onclick="saveQuickWeight()" class="tap-btn w-full py-3 rounded-2xl bg-terracotta text-white font-bold text-sm">確認更新</button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 彈窗 3: 自訂確認刪除視窗 (取代 confirm)    -->
+  <!-- ========================================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-xl space-y-4 text-center">
+      <div class="text-3xl">🐾</div>
+      <div>
+        <h3 class="text-base font-bold text-charcoal">確定要刪除這筆紀錄嗎？</h3>
+        <p class="text-xs text-charcoal-light mt-1">刪除後無法復原喔！</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeConfirmModal()" class="tap-btn py-2.5 rounded-xl bg-cream text-charcoal font-semibold text-xs">取消</button>
+        <button id="confirmDeleteBtn" class="tap-btn py-2.5 rounded-xl bg-rose-500 text-white font-bold text-xs">確定刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示訊息 -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div id="toastContent" class="bg-charcoal text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <span>🐾</span>
+      <span id="toastMessage">已儲存紀錄</span>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 核心應用程式邏輯 (JavaScript)              -->
+  <!-- ========================================== -->
+  <script>
+    // 儲存鍵值常數 (專屬秋秋)
+    const STORAGE_KEYS = {
+      DIET: 'qiuqiu_care_diet_v1',
+      TOILET: 'qiuqiu_care_toilet_v1',
+      VET: 'qiuqiu_care_vet_v1',
+      DEWORM: 'qiuqiu_care_deworm_v1',
+      EXPENSE: 'qiuqiu_care_expense_v1',
+      WEIGHT: 'qiuqiu_care_weight_v1'
+    };
+
+    // 全域狀態資料
+    let appData = {
+      diet: [],
+      toilet: [],
+      vet: [],
+      deworm: [],
+      expense: [],
+      weight: ''
+    };
+
+    // 待刪除項目暫存
+    let pendingDelete = { category: null, id: null };
+
+    // 廁所狀態對應表
+    const TOILET_STATUS_MAP = {
+      '尿尿 💧': ['正常尿塊', '尿量偏少', '頻繁進出貓砂盆', '帶血/異常'],
+      '便便 💩': ['完美成型 (健康)', '偏軟便', '腹瀉/水便', '偏硬/便祕', '帶血/帶毛'],
+      '尿尿+便便 💧💩': ['尿便皆正常', '尿正常＋偏軟便', '尿正常＋偏硬便', '有異常需觀察']
+    };
+
+    // 花費分類顏色對照
+    const EXPENSE_COLORS = {
+      '主食糧食': '#E07A5F',
+      '貓砂耗材': '#81B29A',
+      '醫療驅蟲': '#3D405B',
+      '醫療健檢': '#3D405B',
+      '零食保健': '#F2CC8F',
+      '玩具日用品': '#E29578',
+      '美容保險': '#6D7194',
+      '其他': '#A8A29E'
+    };
+
+    // ==========================================
+    // 初始化與資料載入
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAllData();
+      initDefaultDates();
+      initChipSelectors();
+      updateToiletStatusOptions('尿尿 💧');
+      previewNextDewormDate();
+      renderAll();
+    });
+
+    function loadAllData() {
+      try {
+        appData.diet = JSON.parse(localStorage.getItem(STORAGE_KEYS.DIET)) || [];
+        appData.toilet = JSON.parse(localStorage.getItem(STORAGE_KEYS.TOILET)) || [];
+        appData.vet = JSON.parse(localStorage.getItem(STORAGE_KEYS.VET)) || [];
+        appData.deworm = JSON.parse(localStorage.getItem(STORAGE_KEYS.DEWORM)) || [];
+        appData.expense = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXPENSE)) || [];
+        appData.weight = localStorage.getItem(STORAGE_KEYS.WEIGHT) || '';
+      } catch (e) {
+        console.error('讀取 localStorage 失敗', e);
+      }
+    }
+
+    function saveCategoryData(category) {
+      try {
+        localStorage.setItem(STORAGE_KEYS[category.toUpperCase()], JSON.stringify(appData[category]));
+      } catch (e) {
+        showToast('儲存空間已滿，建議先匯出備份！');
+      }
+    }
+
+    // 取得本地時間字串 (YYYY-MM-DDTHH:mm)
+    function getLocalDateTimeString(dateObj = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    // 取得本地日期字串 (YYYY-MM-DD)
+    function getLocalDateString(dateObj = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
+    }
+
+    // 初始化所有表單的預設日期時間
+    function initDefaultDates() {
+      const now = new Date();
+      const todayStr = getLocalDateString(now);
+      const nowDateTimeStr = getLocalDateTimeString(now);
+      const currentMonthStr = todayStr.slice(0, 7);
+
+      // 頂部日期顯示
+      const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+      document.getElementById('headerDateText').textContent = `${now.getMonth() + 1}月${now.getDate()}日 (週${weekDays[now.getDay()]})`;
+
+      document.getElementById('dietDateTime').value = nowDateTimeStr;
+      document.getElementById('toiletDateTime').value = nowDateTimeStr;
+      document.getElementById('vetDate').value = todayStr;
+      document.getElementById('dewormLastDate').value = todayStr;
+      document.getElementById('expenseDate').value = todayStr;
+      document.getElementById('expenseMonthFilter').value = currentMonthStr;
+    }
+
+    // ==========================================
+    // 驅蟲日期計算與管理邏輯 (Deworming Logic)
+    // ==========================================
+    function calculateNextDewormDate(lastDateStr, cycle, customDays = 30) {
+      if (!lastDateStr) return '';
+      const [y, m, d] = lastDateStr.split('-').map(Number);
+      const baseDate = new Date(y, m - 1, d);
+
+      if (cycle === 'monthly') {
+        // 每月固定同一日 (處理月底如 1/31 -> 2/28)
+        const targetMonth = baseDate.getMonth() + 1;
+        const nextDate = new Date(baseDate.getFullYear(), targetMonth, d);
+        if (nextDate.getMonth() !== targetMonth % 12) {
+          nextDate.setDate(0);
+        }
+        return getLocalDateString(nextDate);
+      } else {
+        const daysToAdd = cycle === 'custom' ? (parseInt(customDays, 10) || 30) : (parseInt(cycle, 10) || 30);
+        baseDate.setDate(baseDate.getDate() + daysToAdd);
+        return getLocalDateString(baseDate);
+      }
+    }
+
+    function getDaysDiffFromToday(targetDateStr) {
+      if (!targetDateStr) return null;
+      const todayStr = getLocalDateString();
+      const [ty, tm, td] = todayStr.split('-').map(Number);
+      const [ny, nm, nd] = targetDateStr.split('-').map(Number);
+      const todayMs = new Date(ty, tm - 1, td).getTime();
+      const targetMs = new Date(ny, nm - 1, nd).getTime();
+      return Math.round((targetMs - todayMs) / (1000 * 60 * 60 * 24));
+    }
+
+    function selectDewormBrand(brandName) {
+      document.getElementById('dewormBrand').value = brandName;
+      if (brandName.includes('90天')) {
+        document.getElementById('dewormCycle').value = '90';
+      } else if (document.getElementById('dewormCycle').value === '90') {
+        document.getElementById('dewormCycle').value = '30';
+      }
+      handleDewormCycleChange();
+    }
+
+    function handleDewormCycleChange() {
+      const cycle = document.getElementById('dewormCycle').value;
+      const customWrap = document.getElementById('dewormCustomDaysWrap');
+      if (cycle === 'custom') {
+        customWrap.classList.remove('hidden');
+      } else {
+        customWrap.classList.add('hidden');
+      }
+      previewNextDewormDate();
+    }
+
+    function previewNextDewormDate() {
+      const lastDate = document.getElementById('dewormLastDate').value;
+      const cycle = document.getElementById('dewormCycle').value;
+      const customDays = document.getElementById('dewormCustomDays').value;
+      const nextDate = calculateNextDewormDate(lastDate, cycle, customDays);
+      document.getElementById('dewormNextPreview').textContent = nextDate || '--';
+    }
+
+    function handleDewormSubmit(e) {
+      e.preventDefault();
+      const brand = document.getElementById('dewormBrand').value.trim();
+      const lastDate = document.getElementById('dewormLastDate').value;
+      const cycle = document.getElementById('dewormCycle').value;
+      const customDays = parseInt(document.getElementById('dewormCustomDays').value, 10) || 30;
+      const nextDate = calculateNextDewormDate(lastDate, cycle, customDays);
+
+      const entry = {
+        id: Date.now().toString(),
+        brand,
+        lastDate,
+        cycle,
+        customDays,
+        nextDate
+      };
+
+      appData.deworm.unshift(entry);
+      appData.deworm.sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+      saveCategoryData('deworm');
+
+      // 同步寫入一筆健康紀錄方便留底
+      appData.vet.unshift({
+        id: (Date.now() + 1).toString(),
+        date: lastDate,
+        weight: '',
+        clinic: '居家定期防護',
+        reason: `定期驅蟲：${brand}`,
+        advice: `已完成 ${brand} 投藥，下次預計驅蟲日期為 ${nextDate}`,
+        nextDate: nextDate
+      });
+      appData.vet.sort((a, b) => b.date.localeCompare(a.date));
+      saveCategoryData('vet');
+
+      document.getElementById('dewormBrand').value = '';
+      renderAll();
+      showToast(`已設定「${brand}」驅蟲提醒！下次：${nextDate} 🛡️`);
+    }
+
+    function completeDewormNow(id) {
+      const idx = appData.deworm.findIndex(item => item.id === id);
+      if (idx === -1) return;
+
+      const item = appData.deworm[idx];
+      const todayStr = getLocalDateString();
+      const newNextDate = calculateNextDewormDate(todayStr, item.cycle, item.customDays);
+
+      appData.deworm[idx] = {
+        ...item,
+        lastDate: todayStr,
+        nextDate: newNextDate
+      };
+      appData.deworm.sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+      saveCategoryData('deworm');
+
+      // 自動新增一筆完成驅蟲的就醫/健康紀錄
+      appData.vet.unshift({
+        id: Date.now().toString(),
+        date: todayStr,
+        weight: '',
+        clinic: '居家定期防護',
+        reason: `完成驅蟲：${item.brand}`,
+        advice: `已完成本次驅蟲投藥，系統已自動推算下次提醒日為 ${newNextDate}`,
+        nextDate: newNextDate
+      });
+      appData.vet.sort((a, b) => b.date.localeCompare(a.date));
+      saveCategoryData('vet');
+
+      renderAll();
+      showToast(`太棒了！秋秋已完成「${item.brand}」，下次提醒：${newNextDate} 🎉`);
+    }
+
+    // 下載單筆驅蟲 .ics 行事曆通知檔案 (支援 iOS / Android / Google 日曆)
+    function downloadDewormICS(id) {
+      const item = appData.deworm.find(d => d.id === id);
+      if (!item || !item.nextDate) return;
+
+      const dateCompact = item.nextDate.replace(/-/g, '');
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//QiuQiu Care Tracker//Deworming Reminder//ZH',
+        'BEGIN:VEVENT',
+        `UID:qiuqiu-deworm-${item.id}-${dateCompact}@qiuqiucare`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART;VALUE=DATE:${dateCompact}`,
+        `SUMMARY:🐱 秋秋定期驅蟲提醒 (${item.brand})`,
+        `DESCRIPTION:今天該幫三花虎斑貓「秋秋」點/吃驅蟲藥囉！使用品牌：${item.brand}（上次日期：${item.lastDate}）`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT15H',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:秋秋今天要驅蟲囉 (${item.brand})`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `秋秋驅蟲提醒_${item.nextDate}.ics`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('已下載行事曆提醒檔，點擊檔案即可加入手機日曆 📅');
+    }
+
+    // ==========================================
+    // UI 互動：分頁切換與 Chip 按鈕群組
+    // ==========================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active', 'text-terracotta');
+        btn.classList.add('text-charcoal-light');
+        btn.querySelector('span:last-child').classList.replace('font-bold', 'font-medium');
+      });
+
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.add('active', 'text-terracotta');
+      activeBtn.classList.remove('text-charcoal-light');
+      activeBtn.querySelector('span:last-child').classList.replace('font-medium', 'font-bold');
+
+      // 切換分頁時重新整理當前時間預設值，方便立即輸入
+      const nowDateTimeStr = getLocalDateTimeString();
+      if (tabName === 'diet') document.getElementById('dietDateTime').value = nowDateTimeStr;
+      if (tabName === 'toilet') document.getElementById('toiletDateTime').value = nowDateTimeStr;
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initChipSelectors() {
+      setupChipGroup('dietTypeChips', 'dietType');
+      setupChipGroup('dietStatusChips', 'dietStatus');
+      setupChipGroup('toiletTypeChips', 'toiletType');
+      setupChipGroup('expenseCategoryChips', 'expenseCategory');
+      applyChipStyles();
+    }
+
+    function setupChipGroup(containerId, hiddenInputId) {
+      const container = document.getElementById(containerId);
+      const hiddenInput = document.getElementById(hiddenInputId);
+      container.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          container.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          hiddenInput.value = btn.dataset.val;
+          applyChipStyles();
+        });
+      });
+    }
+
+    function applyChipStyles() {
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        if (btn.classList.contains('active')) {
+          btn.classList.add('bg-terracotta', 'text-white', 'border-terracotta', 'shadow-xs');
+          btn.classList.remove('bg-cream', 'text-charcoal', 'border-[#E5DEC9]');
+        } else {
+          btn.classList.remove('bg-terracotta', 'text-white', 'border-terracotta', 'shadow-xs');
+          btn.classList.add('bg-cream', 'text-charcoal', 'border-[#E5DEC9]');
+        }
+      });
+    }
+
+    // 動態更新廁所狀態選項
+    function updateToiletStatusOptions(toiletType) {
+      const container = document.getElementById('toiletStatusChips');
+      const hiddenInput = document.getElementById('toiletStatus');
+      const options = TOILET_STATUS_MAP[toiletType] || [];
+
+      container.innerHTML = '';
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.val = opt;
+        btn.textContent = opt;
+        btn.className = `chip-btn px-3 py-2 rounded-xl text-xs font-semibold border transition ${idx === 0 ? 'active' : ''}`;
+        btn.addEventListener('click', () => {
+          container.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          hiddenInput.value = opt;
+          applyChipStyles();
+        });
+        container.appendChild(btn);
+      });
+
+      hiddenInput.value = options[0] || '';
+      applyChipStyles();
+    }
+
+    // ==========================================
+    // 一鍵快速紀錄 (Dashboard Quick Log)
+    // ==========================================
+    function quickLog(category, type, status) {
+      const nowStr = getLocalDateTimeString();
+      const id = Date.now().toString();
+
+      if (category === 'diet') {
+        appData.diet.unshift({
+          id,
+          dateTime: nowStr,
+          type,
+          brand: '',
+          amount: '',
+          status,
+          notes: '首頁快速記錄'
+        });
+        saveCategoryData('diet');
+        showToast(`已記錄秋秋：${type} (${status})`);
+      } else if (category === 'toilet') {
+        appData.toilet.unshift({
+          id,
+          dateTime: nowStr,
+          type,
+          status,
+          notes: '首頁快速記錄'
+        });
+        saveCategoryData('toilet');
+        showToast(`已記錄秋秋：${type} (${status})`);
+      }
+
+      renderAll();
+    }
+
+    // ==========================================
+    // 表單送出處理 (Diet / Toilet / Vet / Expense)
+    // ==========================================
+    function handleDietSubmit(e) {
+      e.preventDefault();
+      const entry = {
+        id: Date.now().toString(),
+        type: document.getElementById('dietType').value,
+        brand: document.getElementById('dietBrand').value.trim(),
+        amount: document.getElementById('dietAmount').value.trim(),
+        status: document.getElementById('dietStatus').value,
+        dateTime: document.getElementById('dietDateTime').value,
+        notes: document.getElementById('dietNotes').value.trim()
+      };
+
+      appData.diet.unshift(entry);
+      appData.diet.sort((a, b) => b.dateTime.localeCompare(a.dateTime));
+      saveCategoryData('diet');
+
+      document.getElementById('dietBrand').value = '';
+      document.getElementById('dietAmount').value = '';
+      document.getElementById('dietNotes').value = '';
+      document.getElementById('dietDateTime').value = getLocalDateTimeString();
+
+      renderAll();
+      showToast('已儲存秋秋的飲食紀錄 🥣');
+    }
+
+    function handleToiletSubmit(e) {
+      e.preventDefault();
+      const entry = {
+        id: Date.now().toString(),
+        type: document.getElementById('toiletType').value,
+        status: document.getElementById('toiletStatus').value,
+        dateTime: document.getElementById('toiletDateTime').value,
+        notes: document.getElementById('toiletNotes').value.trim()
+      };
+
+      appData.toilet.unshift(entry);
+      appData.toilet.sort((a, b) => b.dateTime.localeCompare(a.dateTime));
+      saveCategoryData('toilet');
+
+      document.getElementById('toiletNotes').value = '';
+      document.getElementById('toiletDateTime').value = getLocalDateTimeString();
+
+      renderAll();
+      showToast('已儲存秋秋的如廁紀錄 🚽');
+    }
+
+    function handleVetSubmit(e) {
+      e.preventDefault();
+      const weightVal = document.getElementById('vetWeight').value.trim();
+      const entry = {
+        id: Date.now().toString(),
+        date: document.getElementById('vetDate').value,
+        weight: weightVal,
+        clinic: document.getElementById('vetClinic').value.trim(),
+        reason: document.getElementById('vetReason').value.trim(),
+        advice: document.getElementById('vetAdvice').value.trim(),
+        nextDate: document.getElementById('vetNextDate').value
+      };
+
+      appData.vet.unshift(entry);
+      appData.vet.sort((a, b) => b.date.localeCompare(a.date));
+      saveCategoryData('vet');
+
+      // 若有填寫體重，同步更新秋秋最新體重
+      if (weightVal) {
+        appData.weight = weightVal;
+        localStorage.setItem(STORAGE_KEYS.WEIGHT, weightVal);
+      }
+
+      document.getElementById('vetWeight').value = '';
+      document.getElementById('vetClinic').value = '';
+      document.getElementById('vetReason').value = '';
+      document.getElementById('vetAdvice').value = '';
+      document.getElementById('vetNextDate').value = '';
+
+      renderAll();
+      showToast('已儲存醫療健康紀錄 🩺');
+    }
+
+    function handleExpenseSubmit(e) {
+      e.preventDefault();
+      const entry = {
+        id: Date.now().toString(),
+        category: document.getElementById('expenseCategory').value,
+        item: document.getElementById('expenseItem').value.trim(),
+        amount: Number(document.getElementById('expenseAmount').value) || 0,
+        date: document.getElementById('expenseDate').value,
+        notes: document.getElementById('expenseNotes').value.trim()
+      };
+
+      appData.expense.unshift(entry);
+      appData.expense.sort((a, b) => b.date.localeCompare(a.date));
+      saveCategoryData('expense');
+
+      // 自動將檢視月份切換到剛新增的月份
+      if (entry.date) {
+        document.getElementById('expenseMonthFilter').value = entry.date.slice(0, 7);
+      }
+
+      document.getElementById('expenseItem').value = '';
+      document.getElementById('expenseAmount').value = '';
+      document.getElementById('expenseNotes').value = '';
+
+      renderAll();
+      showToast(`已記錄花費 NT$ ${entry.amount.toLocaleString()} 💰`);
+    }
+
+    // ==========================================
+    // 畫面渲染邏輯 (Render Functions)
+    // ==========================================
+    function renderAll() {
+      renderGlobalDewormBanner();
+      renderHeaderAndDashboard();
+      renderDietList();
+      renderToiletList();
+      renderDewormAndVetList();
+      renderExpenseStatsAndList();
+    }
+
+    // 渲染頂部全域驅蟲倒數提醒卡片
+    function renderGlobalDewormBanner() {
+      const banner = document.getElementById('globalDewormBanner');
+      if (!appData.deworm || appData.deworm.length === 0) {
+        banner.className = 'rounded-3xl p-3.5 shadow-sm border bg-white border-[#EDE6DC] flex items-center justify-between gap-3';
+        banner.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-2xl bg-ambercat-light flex items-center justify-center text-lg shrink-0">🛡️</div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-charcoal">尚未設定秋秋的定期驅蟲提醒</div>
+              <div class="text-[11px] text-charcoal-light truncate">設定後系統將自動倒數並提醒下次點藥日</div>
+            </div>
+          </div>
+          <button onclick="switchTab('vet')" class="tap-btn shrink-0 px-3 py-2 rounded-xl bg-terracotta text-white text-xs font-bold shadow-xs">立即設定</button>
+        `;
+        return;
+      }
+
+      // 取得最近一筆即将到來或已逾期的驅蟲排程
+      const sorted = [...appData.deworm].sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+      const nearest = sorted[0];
+      const diffDays = getDaysDiffFromToday(nearest.nextDate);
+
+      let statusText = '';
+      let subText = `品牌：${escapeHTML(nearest.brand)} · 預計日：${escapeHTML(nearest.nextDate)}`;
+      let cardStyle = 'bg-white border-[#EDE6DC]';
+      let badgeStyle = 'bg-sage-light text-sage-dark';
+      let icon = '🛡️';
+
+      if (diffDays < 0) {
+        statusText = `已逾期 ${Math.abs(diffDays)} 天！該點驅蟲藥囉`;
+        cardStyle = 'bg-rose-50 border-rose-300 ring-2 ring-rose-200/70';
+        badgeStyle = 'bg-rose-500 text-white';
+        icon = '🚨';
+      } else if (diffDays === 0) {
+        statusText = `今天該幫秋秋點驅蟲藥囉！`;
+        cardStyle = 'bg-ambercat-light border-terracotta ring-2 ring-terracotta/30';
+        badgeStyle = 'bg-terracotta text-white';
+        icon = '⏰';
+      } else if (diffDays <= 3) {
+        statusText = `距離下次驅蟲還有 ${diffDays} 天`;
+        cardStyle = 'bg-ambercat-light/80 border-ambercat-dark';
+        badgeStyle = 'bg-ambercat-dark text-white';
+        icon = '🔔';
+      } else {
+        statusText = `距離下次驅蟲還有 ${diffDays} 天`;
+      }
+
+      banner.className = `rounded-3xl p-4 shadow-sm border transition-all duration-300 ${cardStyle}`;
+      banner.innerHTML = `
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-2xl bg-white/90 border border-black/5 flex items-center justify-center text-lg shrink-0 mt-0.5">${icon}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeStyle}">驅蟲倒數</span>
+                <span class="text-xs sm:text-sm font-bold text-charcoal">${statusText}</span>
+              </div>
+              <div class="text-[11px] text-charcoal-light mt-1 truncate">${subText}</div>
+            </div>
+          </div>
+          <button onclick="completeDewormNow('${nearest.id}')" class="tap-btn shrink-0 px-3 py-2.5 rounded-2xl bg-sage hover:bg-sage-dark text-white text-xs font-bold shadow-xs leading-tight text-center">
+            ✓ 完成本次<br><span class="text-[10px] font-normal opacity-95">自動推算下次</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function formatDisplayTime(dateTimeStr) {
+      if (!dateTimeStr) return '';
+      if (dateTimeStr.includes('T')) {
+        const [d, t] = dateTimeStr.split('T');
+        const [, m, day] = d.split('-');
+        return `${Number(m)}/${Number(day)} ${t}`;
+      }
+      const [, m, day] = dateTimeStr.split('-');
+      return `${Number(m)}/${Number(day)}`;
+    }
+
+    function renderHeaderAndDashboard() {
+      // 體重顯示
+      document.getElementById('headerWeightDisplay').textContent = appData.weight || '--';
+
+      const todayStr = getLocalDateString();
+      const currentMonthStr = todayStr.slice(0, 7);
+
+      // 統計今日飲食與喝水
+      const todayDiets = appData.diet.filter(d => d.dateTime && d.dateTime.startsWith(todayStr));
+      const waterCount = todayDiets.filter(d => d.type.includes('喝水')).length;
+      const mealCount = todayDiets.length - waterCount;
+
+      // 統計今日尿尿與便便
+      const todayToilets = appData.toilet.filter(t => t.dateTime && t.dateTime.startsWith(todayStr));
+      let peeCount = 0;
+      let poopCount = 0;
+      todayToilets.forEach(t => {
+        if (t.type.includes('尿尿')) peeCount++;
+        if (t.type.includes('便便')) poopCount++;
+      });
+
+      // 本月花費加總
+      const monthExpenseTotal = appData.expense
+        .filter(ex => ex.date && ex.date.startsWith(currentMonthStr))
+        .reduce((sum, ex) => sum + Number(ex.amount || 0), 0);
+
+      // 尋找最近一筆未來提醒日期
+      const upcomingVets = appData.vet
+        .filter(v => v.nextDate && v.nextDate >= todayStr)
+        .sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+
+      document.getElementById('statTodayMeals').textContent = mealCount;
+      document.getElementById('statTodayWater').textContent = waterCount;
+      document.getElementById('statTodayPee').textContent = peeCount;
+      document.getElementById('statTodayPoop').textContent = poopCount;
+      document.getElementById('statMonthExpense').textContent = `NT$ ${monthExpenseTotal.toLocaleString()}`;
+
+      const reminderEl = document.getElementById('statNextReminder');
+      if (upcomingVets.length > 0) {
+        const next = upcomingVets[0];
+        reminderEl.textContent = `${formatDisplayTime(next.nextDate)} ${next.reason}`;
+      } else {
+        reminderEl.textContent = '尚無排程';
+      }
+
+      // 渲染首頁「即將到來的驅蟲／疫苗提醒列表」
+      renderDashboardReminders(todayStr);
+
+      // 組合最近時間軸 (取最近 12 筆跨類別動態)
+      const unified = [
+        ...appData.diet.map(item => ({
+          sortKey: item.dateTime,
+          category: 'diet',
+          id: item.id,
+          icon: item.type.includes('喝水') ? '💧' : '🥣',
+          badgeBg: 'bg-terracotta-light text-terracotta',
+          title: `${item.type}${item.brand ? ` · ${item.brand}` : ''}${item.amount ? ` (${item.amount})` : ''}`,
+          sub: `${item.status}${item.notes ? ` · ${item.notes}` : ''}`,
+          time: formatDisplayTime(item.dateTime)
+        })),
+        ...appData.toilet.map(item => ({
+          sortKey: item.dateTime,
+          category: 'toilet',
+          id: item.id,
+          icon: item.type.includes('便便') ? '💩' : '💦',
+          badgeBg: 'bg-sage-light text-sage-dark',
+          title: `${item.type} · ${item.status}`,
+          sub: item.notes || '如廁紀錄',
+          time: formatDisplayTime(item.dateTime)
+        })),
+        ...appData.vet.map(item => ({
+          sortKey: `${item.date}T12:00`,
+          category: 'vet',
+          id: item.id,
+          icon: '🩺',
+          badgeBg: 'bg-charcoal/10 text-charcoal',
+          title: `就醫/健康：${item.reason}${item.weight ? ` (${item.weight}kg)` : ''}`,
+          sub: `${item.clinic ? item.clinic + ' · ' : ''}${item.advice || '健康紀錄'}`,
+          time: formatDisplayTime(item.date)
+        })),
+        ...appData.expense.map(item => ({
+          sortKey: `${item.date}T10:00`,
+          category: 'expense',
+          id: item.id,
+          icon: '💰',
+          badgeBg: 'bg-ambercat-light text-ambercat-dark',
+          title: `[${item.category}] ${item.item}`,
+          sub: `花費 NT$ ${Number(item.amount).toLocaleString()}${item.notes ? ` · ${item.notes}` : ''}`,
+          time: formatDisplayTime(item.date)
+        }))
+      ].sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+
+      const timelineContainer = document.getElementById('dashboardTimeline');
+      document.getElementById('timelineCountText').textContent = `最近 ${Math.min(unified.length, 12)} / 共 ${unified.length} 筆`;
+
+      if (unified.length === 0) {
+        timelineContainer.innerHTML = `
+          <div class="text-center py-8 px-4 bg-cream/60 rounded-2xl border border-dashed border-[#DFD7CB]">
+            <div class="text-3xl mb-2">🐱</div>
+            <p class="text-xs font-bold text-charcoal">歡迎來到秋秋的照護本！</p>
+            <p class="text-[11px] text-charcoal-light mt-1">點擊上方「一鍵快速記錄」或切換底部選單，開始記錄秋秋的第一餐或第一次上廁所吧！</p>
+          </div>
+        `;
+        return;
+      }
+
+      timelineContainer.innerHTML = unified.slice(0, 12).map(item => `
+        <div class="flex items-start justify-between gap-2.5 p-3 rounded-2xl bg-cream/70 border border-[#EFE9E0]">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl ${item.badgeBg} flex items-center justify-center text-sm shrink-0 mt-0.5">${item.icon}</div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-charcoal truncate">${escapeHTML(item.title)}</div>
+              <div class="text-[11px] text-charcoal-light truncate mt-0.5">${escapeHTML(item.sub)}</div>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0 gap-1">
+            <span class="text-[10px] font-medium text-charcoal-light">${item.time}</span>
+            <button onclick="askDelete('${item.category}', '${item.id}')" class="text-[10px] text-charcoal-light/60 hover:text-rose-500 px-1">刪除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDashboardReminders(todayStr) {
+      const container = document.getElementById('dashboardRemindersList');
+      const items = [];
+
+      // 1. 加入驅蟲排程
+      appData.deworm.forEach(d => {
+        const diff = getDaysDiffFromToday(d.nextDate);
+        items.push({
+          type: 'deworm',
+          id: d.id,
+          date: d.nextDate,
+          diff,
+          title: `🛡️ 定期驅蟲：${d.brand}`,
+          sub: `上次日期：${d.lastDate} · 預計日期：${d.nextDate}`
+        });
+      });
+
+      // 2. 加入就醫/疫苗未來提醒 (排除重複的居家驅蟲同步項目)
+      appData.vet.forEach(v => {
+        if (v.nextDate && v.nextDate >= todayStr && v.clinic !== '居家定期防護') {
+          const diff = getDaysDiffFromToday(v.nextDate);
+          items.push({
+            type: 'vet',
+            id: v.id,
+            date: v.nextDate,
+            diff,
+            title: `🩺 回診/疫苗：${v.reason}`,
+            sub: `${v.clinic ? v.clinic + ' · ' : ''}預計日期：${v.nextDate}`
+          });
+        }
+      });
+
+      items.sort((a, b) => a.date.localeCompare(b.date));
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-4 px-3 rounded-2xl bg-cream/60 text-xs text-charcoal-light">
+            目前沒有待辦的驅蟲或疫苗排程，可至「就醫驅蟲」分頁新增 🛡️
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        let badgeHtml = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-sage-light text-sage-dark">還有 ${item.diff} 天</span>`;
+        if (item.diff < 0) {
+          badgeHtml = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700">逾期 ${Math.abs(item.diff)} 天</span>`;
+        } else if (item.diff === 0) {
+          badgeHtml = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-terracotta text-white">就是今天</span>`;
+        } else if (item.diff <= 3) {
+          badgeHtml = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-ambercat-light text-ambercat-dark">剩 ${item.diff} 天</span>`;
+        }
+
+        return `
+          <div class="p-3 rounded-2xl bg-cream/80 border border-[#EFE9E0] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-bold text-charcoal">${escapeHTML(item.title)}</span>
+                ${badgeHtml}
+              </div>
+              <div class="text-[11px] text-charcoal-light mt-1 truncate">${escapeHTML(item.sub)}</div>
+            </div>
+            ${item.type === 'deworm' ? `
+              <button onclick="completeDewormNow('${item.id}')" class="tap-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-sage text-white text-[11px] font-bold">
+                完成點藥
+              </button>
+            ` : `
+              <button onclick="switchTab('vet')" class="tap-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-[#E5DEC9] text-charcoal text-[11px] font-semibold">
+                查看
+              </button>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDietList() {
+      const filter = document.getElementById('dietFilterType').value;
+      const list = filter === 'ALL' ? appData.diet : appData.diet.filter(d => d.type === filter);
+      const container = document.getElementById('dietHistoryList');
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">目前還沒有符合的飲食紀錄喔 🥣</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const isAlert = item.status.includes('沒吃') || item.status.includes('嘔吐');
+        return `
+          <div class="p-3 rounded-2xl bg-cream/70 border ${isAlert ? 'border-rose-300 bg-rose-50/50' : 'border-[#EFE9E0]'} flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-terracotta-light text-terracotta">${escapeHTML(item.type)}</span>
+                <span class="text-xs font-bold text-charcoal">${escapeHTML(item.brand || '未填寫品牌')}</span>
+                ${item.amount ? `<span class="text-[11px] font-semibold text-charcoal-light">(${escapeHTML(item.amount)} g/ml)</span>` : ''}
+              </div>
+              <div class="text-xs font-medium ${isAlert ? 'text-rose-600 font-bold' : 'text-sage-dark'}">${escapeHTML(item.status)}</div>
+              ${item.notes ? `<div class="text-[11px] text-charcoal-light">備註：${escapeHTML(item.notes)}</div>` : ''}
+            </div>
+            <div class="flex flex-col items-end shrink-0 gap-1.5">
+              <span class="text-[11px] text-charcoal-light font-medium">${formatDisplayTime(item.dateTime)}</span>
+              <button onclick="askDelete('diet', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500">刪除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderToiletList() {
+      const filter = document.getElementById('toiletFilterType').value;
+      const list = filter === 'ALL' ? appData.toilet : appData.toilet.filter(t => t.type.includes(filter));
+      const container = document.getElementById('toiletHistoryList');
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">目前還沒有如廁紀錄喔 🚽</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const isWarn = item.status.includes('腹瀉') || item.status.includes('帶血') || item.status.includes('異常') || item.status.includes('便祕') || item.status.includes('偏少') || item.status.includes('頻繁');
+        return `
+          <div class="p-3 rounded-2xl bg-cream/70 border ${isWarn ? 'border-rose-300 bg-rose-50/50' : 'border-[#EFE9E0]'} flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-charcoal">${escapeHTML(item.type)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg ${isWarn ? 'bg-rose-100 text-rose-700' : 'bg-sage-light text-sage-dark'}">${escapeHTML(item.status)}</span>
+              </div>
+              ${item.notes ? `<div class="text-[11px] text-charcoal-light">備註：${escapeHTML(item.notes)}</div>` : ''}
+            </div>
+            <div class="flex flex-col items-end shrink-0 gap-1.5">
+              <span class="text-[11px] text-charcoal-light font-medium">${formatDisplayTime(item.dateTime)}</span>
+              <button onclick="askDelete('toilet', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500">刪除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDewormAndVetList() {
+      // 1. 渲染驅蟲提醒排程清單
+      const dewormContainer = document.getElementById('dewormActiveList');
+      if (!appData.deworm || appData.deworm.length === 0) {
+        dewormContainer.innerHTML = `
+          <div class="p-3 rounded-2xl bg-cream/70 border border-dashed border-[#DFD7CB] text-center text-xs text-charcoal-light">
+            尚未建立驅蟲排程，請在下方選擇驅蟲藥品牌並設定日期 👇
+          </div>
+        `;
+      } else {
+        dewormContainer.innerHTML = appData.deworm.map(item => {
+          const diff = getDaysDiffFromToday(item.nextDate);
+          const cycleLabel = item.cycle === 'monthly' ? '每月固定日' : (item.cycle === 'custom' ? `每 ${item.customDays} 天` : `每 ${item.cycle} 天`);
+          let statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-sage-light text-sage-dark">還有 ${diff} 天</span>`;
+          if (diff < 0) statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700">已逾期 ${Math.abs(diff)} 天</span>`;
+          else if (diff === 0) statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-terracotta text-white">今天該點藥囉</span>`;
+          else if (diff <= 3) statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-ambercat-light text-ambercat-dark">剩 ${diff} 天</span>`;
+
+          return `
+            <div class="p-3.5 rounded-2xl bg-cream/85 border border-[#E6DFD5] space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sm font-bold text-charcoal">${escapeHTML(item.brand)}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="text-[11px] text-charcoal-light mt-1">
+                    下次提醒：<strong class="text-terracotta">${escapeHTML(item.nextDate)}</strong> · 週期：${cycleLabel}
+                  </div>
+                  <div class="text-[11px] text-charcoal-light">上次點藥日期：${escapeHTML(item.lastDate)}</div>
+                </div>
+                <button onclick="askDelete('deworm', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500">刪除</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="completeDewormNow('${item.id}')" class="tap-btn py-2 px-3 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-bold">
+                  ✓ 完成本次驅蟲
+                </button>
+                <button onclick="downloadDewormICS('${item.id}')" class="tap-btn py-2 px-3 rounded-xl bg-white border border-[#DFD7CB] text-charcoal text-xs font-semibold">
+                  📅 加入手機日曆
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. 渲染就醫歷史卡片列表
+      const container = document.getElementById('vetHistoryList');
+      if (appData.vet.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">尚無就醫或驅蟲紀錄，希望秋秋永遠健健康康 🩺</p>`;
+        return;
+      }
+
+      container.innerHTML = appData.vet.map(item => `
+        <div class="p-3.5 rounded-2xl bg-cream/80 border border-[#EFE9E0] space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold text-charcoal">${escapeHTML(item.date)}</span>
+                ${item.clinic ? `<span class="text-[11px] px-2 py-0.5 rounded-lg bg-white border border-[#E5DEC9] text-charcoal-light">${escapeHTML(item.clinic)}</span>` : ''}
+                ${item.weight ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-sage-light text-sage-dark">體重 ${escapeHTML(item.weight)} kg</span>` : ''}
+              </div>
+              <div class="text-sm font-bold text-terracotta mt-1">${escapeHTML(item.reason)}</div>
+            </div>
+            <button onclick="askDelete('vet', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500 shrink-0">刪除</button>
+          </div>
+          ${item.advice ? `<p class="text-xs text-charcoal bg-white/80 p-2.5 rounded-xl border border-[#F0EAE1] leading-relaxed">${escapeHTML(item.advice)}</p>` : ''}
+          ${item.nextDate ? `<div class="text-[11px] font-bold text-ambercat-dark flex items-center gap-1">⏰ 下次預計回診/驅蟲：${escapeHTML(item.nextDate)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderExpenseStatsAndList() {
+      const selectedMonth = document.getElementById('expenseMonthFilter').value || getLocalDateString().slice(0, 7);
+      const monthList = appData.expense.filter(ex => ex.date && ex.date.startsWith(selectedMonth));
+
+      const total = monthList.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      document.getElementById('expenseMonthlyTotal').textContent = `NT$ ${total.toLocaleString()}`;
+
+      // 計算各分類金額
+      const catTotals = {};
+      monthList.forEach(item => {
+        catTotals[item.category] = (catTotals[item.category] || 0) + Number(item.amount || 0);
+      });
+
+      const chartContainer = document.getElementById('expenseCategoryChart');
+      const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+
+      if (sortedCats.length === 0) {
+        chartContainer.innerHTML = `<p class="text-center text-xs text-charcoal-light py-2">本月尚未有支出紀錄</p>`;
+      } else {
+        chartContainer.innerHTML = sortedCats.map(([cat, amt]) => {
+          const pct = total > 0 ? Math.round((amt / total) * 100) : 0;
+          const color = EXPENSE_COLORS[cat] || '#81B29A';
+          return `
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold text-charcoal">${escapeHTML(cat)} <span class="text-charcoal-light font-normal">(${pct}%)</span></span>
+                <span class="font-bold text-charcoal">NT$ ${amt.toLocaleString()}</span>
+              </div>
+              <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 渲染明細
+      const listContainer = document.getElementById('expenseHistoryList');
+      if (monthList.length === 0) {
+        listContainer.innerHTML = `<p class="text-center text-xs text-charcoal-light py-6">這個月還沒有花費明細喔 💰</p>`;
+        return;
+      }
+
+      listContainer.innerHTML = monthList.map(item => `
+        <div class="p-3 rounded-2xl bg-cream/70 border border-[#EFE9E0] flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md text-white" style="background-color: ${EXPENSE_COLORS[item.category] || '#81B29A'}">${escapeHTML(item.category)}</span>
+              <span class="text-xs font-bold text-charcoal truncate">${escapeHTML(item.item)}</span>
+            </div>
+            <div class="text-[11px] text-charcoal-light mt-1">
+              ${escapeHTML(item.date)}${item.notes ? ` · ${escapeHTML(item.notes)}` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-sm font-bold text-terracotta">NT$ ${Number(item.amount).toLocaleString()}</span>
+            <button onclick="askDelete('expense', '${item.id}')" class="text-[11px] text-charcoal-light hover:text-rose-500">刪除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==========================================
+    // 刪除確認視窗邏輯
+    // ==========================================
+    function askDelete(category, id) {
+      pendingDelete = { category, id };
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      pendingDelete = { category: null, id: null };
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+      const { category, id } = pendingDelete;
+      if (category && id && Array.isArray(appData[category])) {
+        appData[category] = appData[category].filter(item => item.id !== id);
+        saveCategoryData(category);
+        renderAll();
+        showToast('已刪除該筆紀錄');
+      }
+      closeConfirmModal();
+    });
+
+    // ==========================================
+    // 體重快速更新視窗
+    // ==========================================
+    function openWeightModal() {
+      document.getElementById('quickWeightInput').value = appData.weight || '';
+      const modal = document.getElementById('weightModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWeightModal() {
+      const modal = document.getElementById('weightModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveQuickWeight() {
+      const val = document.getElementById('quickWeightInput').value.trim();
+      if (val) {
+        appData.weight = val;
+        localStorage.setItem(STORAGE_KEYS.WEIGHT, val);
+        renderHeaderAndDashboard();
+        showToast(`已更新秋秋體重為 ${val} kg ⚖️`);
+      }
+      closeWeightModal();
+    }
+
+    // ==========================================
+    // CSV 匯出 (UTF-8 BOM 防亂碼) 與 JSON 備份
+    // ==========================================
+    function openBackupModal() {
+      const modal = document.getElementById('backupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function escapeCSVCell(val) {
+      if (val === null || val === undefined) return '""';
+      const str = String(val).replace(/"/g, '""');
+      return `"${str}"`;
+    }
+
+    function downloadCSVFile(csvRows, filename) {
+      // 加入 \uFEFF UTF-8 BOM 確保 Windows/Mac Excel 與 iOS 打開繁體中文正常顯示
+      const csvContent = '\uFEFF' + csvRows.map(row => row.map(escapeCSVCell).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportAllCSV() {
+      const today = getLocalDateString();
+      const rows = [
+        ['紀錄類別', '日期時間', '主項目/分類', '詳細內容/品牌', '狀態/數量/金額', '醫院/體重/備註']
+      ];
+
+      appData.diet.forEach(d => {
+        rows.push(['飲食紀錄', d.dateTime.replace('T', ' '), d.type, d.brand || '-', `${d.status}${d.amount ? ` (${d.amount}g/ml)` : ''}`, d.notes || '']);
+      });
+      appData.toilet.forEach(t => {
+        rows.push(['如廁紀錄', t.dateTime.replace('T', ' '), t.type, t.status, '-', t.notes || '']);
+      });
+      appData.vet.forEach(v => {
+        rows.push(['就醫健康', v.date, v.reason, v.clinic || '-', v.weight ? `體重 ${v.weight} kg` : '-', `${v.advice || ''}${v.nextDate ? ` (下次提醒: ${v.nextDate})` : ''}`]);
+      });
+      appData.deworm.forEach(dw => {
+        rows.push(['驅蟲提醒排程', dw.nextDate, dw.brand, `上次日期: ${dw.lastDate}`, `週期: ${dw.cycle === 'monthly' ? '每月固定日' : dw.cycle + '天'}`, '定期驅蟲提醒']);
+      });
+      appData.expense.forEach(e => {
+        rows.push(['花費記帳', e.date, e.category, e.item, `NT$ ${e.amount}`, e.notes || '']);
+      });
+
+      downloadCSVFile(rows, `秋秋照護與花費總表_${today}.csv`);
+      showToast('已匯出秋秋全部整合 CSV 總表 📊');
+    }
+
+    function exportSingleCSV(category) {
+      const today = getLocalDateString();
+      let rows = [];
+      let filename = '';
+
+      if (category === 'diet') {
+        filename = `秋秋飲食紀錄_${today}.csv`;
+        rows.push(['日期時間', '類型', '品牌口味', '份量(g/ml)', '進食狀況', '備註']);
+        appData.diet.forEach(d => rows.push([d.dateTime.replace('T', ' '), d.type, d.brand, d.amount, d.status, d.notes]));
+      } else if (category === 'toilet') {
+        filename = `秋秋如廁紀錄_${today}.csv`;
+        rows.push(['日期時間', '項目', '狀態觀察', '備註']);
+        appData.toilet.forEach(t => rows.push([t.dateTime.replace('T', ' '), t.type, t.status, t.notes]));
+      } else if (category === 'vet') {
+        filename = `秋秋就醫與驅蟲紀錄_${today}.csv`;
+        rows.push(['類別', '日期', '醫院/驅蟲品牌', '體重(kg)/週期', '原因/下次驅蟲日', '醫囑與備註']);
+        appData.deworm.forEach(dw => rows.push(['定期驅蟲排程', dw.lastDate, dw.brand, dw.cycle === 'monthly' ? '每月固定日' : `${dw.cycle}天`, `下次提醒: ${dw.nextDate}`, '']));
+        appData.vet.forEach(v => rows.push(['就醫健康紀錄', v.date, v.clinic, v.weight, v.reason, `${v.advice || ''}${v.nextDate ? ` (下次提醒: ${v.nextDate})` : ''}`]));
+      } else if (category === 'expense') {
+        filename = `秋秋花費明細_${today}.csv`;
+        rows.push(['消費日期', '分類', '品項名稱', '金額(NT$)', '備註']);
+        appData.expense.forEach(e => rows.push([e.date, e.category, e.item, e.amount, e.notes]));
+      }
+
+      downloadCSVFile(rows, filename);
+      showToast(`已匯出 ${filename} 📥`);
+    }
+
+    function exportJSONBackup() {
+      const today = getLocalDateString();
+      const backupPayload = {
+        catName: '秋秋',
+        exportedAt: new Date().toISOString(),
+        data: appData
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `秋秋照護本完整備份_${today}.json`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('已下載秋秋 JSON 完整備份檔 💾');
+    }
+
+    function importJSONBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const imported = parsed.data || parsed;
+          if (imported.diet && imported.toilet && imported.vet && imported.expense) {
+            appData = {
+              diet: imported.diet || [],
+              toilet: imported.toilet || [],
+              vet: imported.vet || [],
+              deworm: imported.deworm || [],
+              expense: imported.expense || [],
+              weight: imported.weight || ''
+            };
+            saveCategoryData('diet');
+            saveCategoryData('toilet');
+            saveCategoryData('vet');
+            saveCategoryData('deworm');
+            saveCategoryData('expense');
+            localStorage.setItem(STORAGE_KEYS.WEIGHT, appData.weight);
+            renderAll();
+            closeBackupModal();
+            showToast('成功還原秋秋的所有紀錄！🎉');
+          } else {
+            showToast('檔案格式不符，請選擇正確的備份檔');
+          }
+        } catch (err) {
+          showToast('讀取備份檔失敗，請確認檔案是否完整');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // ==========================================
+    // 工具函式：防 XSS 跳脫與 Toast 通知
+    // ==========================================
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
